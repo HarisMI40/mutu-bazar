@@ -35,16 +35,17 @@ export default function ProductCard({ product }: Props) {
 
   return (
     <Card className="overflow-hidden h-full">
-      <CardHeader className="p-0">
-        <Link href={`/products/${p.slug}`} className="block">
+      <CardHeader className="p-0 -mt-7 h-[250px] relative">
+        {/* <Link href={`/products/${p.slug}`} className="block bg-amber-300 h-full"> */}
           <Image
-            src={p.image || "/placeholder.svg"}
+            src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
             alt={`${p.name} image`}
-            width={480}
-            height={320}
+            // width={880}
+            // height={720}
+            fill={true}
             className="h-40 w-full object-cover"
           />
-        </Link>
+       {/* </Link> */}
       </CardHeader>
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-3">
@@ -59,7 +60,7 @@ export default function ProductCard({ product }: Props) {
               <span>{p.category}</span>
             </div>
           </div>
-          <div className="text-emerald-700 font-semibold">{formatCurrency(p.price, "en-US", "IDR")}</div>
+          <div className="text-emerald-700 font-semibold">{formatCurrency(p.price, "id-ID", "IDR")}</div>
         </div>
         <div className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.description}</div>
       </CardContent>
