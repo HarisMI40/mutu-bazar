@@ -40,8 +40,6 @@ export default function ProductCard({ product }: Props) {
           <Image
             src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
             alt={`${p.name} image`}
-            // width={880}
-            // height={720}
             fill={true}
             className="h-40 w-full object-cover"
           />
