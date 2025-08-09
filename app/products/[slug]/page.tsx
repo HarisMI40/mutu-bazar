@@ -1,0 +1,111 @@
+import Image from "next/image"
+import Link from "next/link"
+import SiteHeader from "@/components/site-header"
+import { getProductBySlug, getProductsByStand } from "@/lib/data"
+import { formatCurrency } from "@/lib/format"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import ProductCard from "@/components/product-card"
+import { Separator } from "@/components/ui/separator"
+import { Store, UtensilsCrossed, ChevronLeft } from "lucide-react"
+
+type PageProps = {
+  params: { slug: string }
+}
+
+export default function ProductDetailPage({ params }: PageProps) {
+  const product = getProductBySlug(params.slug)
+
+  if (!product) {
+    return (
+      <div className="min-h-screen">
+        <SiteHeader />
+        <main className="mx-auto max-w-3xl px-4 py-10">
+          <p className="text-muted-foreground">Product not found.</p>
+          <div className="mt-4">
+            <Link href="/">
+              <Button variant="outline">
+                <ChevronLeft className="mr-2 h-4 w-4" />
+                Back to products
+              </Button>
+            </Link>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
+  const siblings = getProductsByStand(product.standId).filter((p) => p.slug !== product.slug)
+
+  return (
+    <div className="min-h-screen">
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-4 py-6">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="border rounded-lg overflow-hidden">
+            <Image
+              src={product.image || "/placeholder.svg"}
+              alt={`${product.name} image`}
+              width={800}
+              height={600}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-4">
+            <div>
+              <h1 className="text-2xl font-semibold">{product.name}</h1>
+              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+                <UtensilsCrossed className="h-4 w-4" />
+                <span>{product.category}</span>
+                {product.tags && product.tags.length > 0 ? (
+                  <>
+                    <span aria-hidden="true">•</span>
+                    <div className="flex flex-wrap gap-1">
+                      {product.tags.map((t) => (
+                        <Badge key={t} variant="secondary">
+                          {t}
+                        </Badge>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
+              </div>
+            </div>
+            <div className="text-3xl font-bold text-emerald-700">{formatCurrency(product.price, "en-US", "IDR")}</div>
+            <p className="text-sm leading-6 text-muted-foreground">{product.description}</p>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Store className="h-4 w-4" />
+                <div className="text-sm">
+                  <div className="font-medium">{product.stand.name}</div>
+                  <div className="text-muted-foreground">{product.stand.className}</div>
+                </div>
+              </div>
+              <Link href={`/stands/${product.stand.slug}`}>
+                <Button className="bg-emerald-600 hover:bg-emerald-600">View Stand</Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {siblings.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-lg font-semibold">More from {product.stand.name}</h2>
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {siblings.map((p) => (
+                <ProductCard
+                  key={p.id}
+                  product={{
+                    ...p,
+                    stand: product.stand,
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
+  )
+}
