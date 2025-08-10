@@ -1,0 +1,103 @@
+import Image from "next/image"
+import Link from "next/link"
+import SiteHeader from "@/components/site-header"
+import { getStandBySlug, getProductsByStand } from "@/lib/data"
+import { Badge } from "@/components/ui/badge"
+import ProductCard from "@/components/product-card"
+import { ChevronLeft, Users, MapPin } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+type PageProps = { params: { slug: string } }
+
+export default function StandDetailPage({ params }: PageProps) {
+  const stand = getStandBySlug(params.slug)
+
+  if (!stand) {
+    return (
+      <div className="min-h-screen">
+        <SiteHeader />
+        <main className="mx-auto max-w-3xl px-4 py-10">
+          <p className="text-muted-foreground">Stand not found.</p>
+          <div className="mt-4">
+            <Link href="/stands">
+              <Button variant="outline">
+                <ChevronLeft className="mr-2 h-4 w-4" />
+                Back to stands
+              </Button>
+            </Link>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
+  const products = getProductsByStand(stand.id)
+
+  return (
+    <div className="min-h-screen">
+      <SiteHeader />
+      <main className="mx-auto max-w-6xl px-4 py-6">
+        <div className="overflow-hidden rounded-lg border">
+          <Image
+            src={stand.bannerImage || "/placeholder.svg"}
+            alt={`${stand.name} banner`}
+            width={1200}
+            height={360}
+            className="h-48 w-full object-cover"
+          />
+          <div className="p-4 md:p-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div>
+                <h1 className="text-2xl font-semibold">{stand.name}</h1>
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Users className="h-4 w-4" />
+                    {stand.className}
+                  </span>
+                  {stand.location ? (
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-4 w-4" />
+                      {stand.location}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+              <Badge variant="secondary">{products.length} products</Badge>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{stand.description}</p>
+            {stand.students && stand.students.length > 0 && (
+              <div className="mt-3">
+                <span className="text-xs text-muted-foreground">Students:</span>
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {stand.students.map((name) => (
+                    <Badge key={name} variant="outline">
+                      {name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <section className="mt-6">
+          <h2 className="text-lg font-semibold">Products</h2>
+          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={{
+                  ...p,
+                  stand,
+                }}
+              />
+            ))}
+          </div>
+          {products.length === 0 && (
+            <p className="text-sm text-muted-foreground mt-2">No products listed for this stand yet.</p>
+          )}
+        </section>
+      </main>
+    </div>
+  )
+}
