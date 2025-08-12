@@ -31,7 +31,7 @@ export default function HomePage() {
             <div>
               <h1 className="text-2xl font-semibold">Discover Jajanan</h1>
               <p className="text-sm text-muted-foreground">
-                Browse snacks offered by 12th-grade stands. 10th–12th graders are welcome to shop!
+                Selamat datang semuanya, disini kamu menghadirkan jajanan bazar sekolah!
               </p>
             </div>
             <div className="flex w-full gap-2 md:w-80">
