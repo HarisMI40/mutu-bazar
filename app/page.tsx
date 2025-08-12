@@ -31,7 +31,7 @@ export default function HomePage() {
             <div>
               <h1 className="text-2xl font-semibold">Discover Jajanan</h1>
               <p className="text-sm text-muted-foreground">
-                Selamat datang semuanya, disini kamu menghadirkan jajanan bazar sekolah!
+                Selamat datang semuanya, dibazar sekolah kami
               </p>
             </div>
             <div className="flex w-full gap-2 md:w-80">
