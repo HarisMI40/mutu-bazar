@@ -29,7 +29,7 @@ export default function HomePage() {
         <section className="flex flex-col gap-4">
           <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-2xl font-semibold">Discover Snacks</h1>
+              <h1 className="text-2xl font-semibold">Discover Jajanan</h1>
               <p className="text-sm text-muted-foreground">
                 Browse snacks offered by 12th-grade stands. 10th–12th graders are welcome to shop!
               </p>
