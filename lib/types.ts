@@ -22,3 +22,9 @@ export type Product = {
 }
 
 export type ProductWithStand = Product & { stand: Stand }
+
+export type WishlistItem = {
+  id: string
+  productId: string
+  addedAt: Date
+}
