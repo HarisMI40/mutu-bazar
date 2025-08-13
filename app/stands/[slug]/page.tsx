@@ -7,10 +7,11 @@ import ProductCard from "@/components/product-card"
 import { ChevronLeft, Users, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-type PageProps = { params: { slug: string } }
+type PageProps = { params:  Promise<{ slug: string }> }
 
-export default function StandDetailPage({ params }: PageProps) {
-  const stand = getStandBySlug(params.slug)
+export default async function StandDetailPage({ params }: PageProps) {
+  const {slug} = await params
+  const stand = getStandBySlug(slug)
 
   if (!stand) {
     return (
