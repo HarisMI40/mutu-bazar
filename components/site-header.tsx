@@ -1,13 +1,17 @@
 "use client"
 
 import Link from "next/link"
-import { GraduationCap, Store } from "lucide-react"
+import { GraduationCap, Store, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
+import { useWishlist } from "@/lib/wishlist"
 import { cn } from "@/lib/utils"
 
 export default function SiteHeader() {
   const pathname = usePathname()
+  const { getWishlistCount, isLoaded } = useWishlist()
+  const wishlistCount = getWishlistCount()
+  
   const nav = [
     { href: "/", label: "Products" },
     { href: "/stands", label: "Stands" },
@@ -36,6 +40,21 @@ export default function SiteHeader() {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          {/* Wishlist Button */}
+          <Link href="/wishlist">
+            <Button variant="ghost" className="relative h-8 w-8 p-0">
+              <Heart className={cn(
+                "h-4 w-4",
+                pathname === "/wishlist" ? "fill-red-500 text-red-500" : "text-muted-foreground"
+              )} />
+              {isLoaded && wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">
+                  {wishlistCount > 9 ? "9+" : wishlistCount}
+                </span>
+              )}
+            </Button>
+          </Link>
+          
           <Store className="h-4 w-4 text-muted-foreground" />
           <span className="text-xs text-muted-foreground hidden sm:inline">Support Class of 12th Grade</span>
         </div>

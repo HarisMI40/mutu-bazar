@@ -140,3 +140,7 @@ export function searchProducts(q: string): ProductWithStand[] {
     )
   })
 }
+
+export function getProductsByIds(productIds: string[]): ProductWithStand[] {
+  return getAllProducts().filter(product => productIds.includes(product.id))
+}

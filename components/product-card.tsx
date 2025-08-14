@@ -5,14 +5,16 @@ import Link from "next/link"
 import { UtensilsCrossed, Store } from "lucide-react"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import WishlistButton from "@/components/wishlist-button"
 import type { ProductWithStand } from "@/lib/types"
 import { formatCurrency } from "@/lib/format"
 
 type Props = {
   product?: ProductWithStand
+  wishlistVariant?: "default" | "floating" | "sparkle" | "glow" | "minimal"
 }
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, wishlistVariant = "floating" }: Props) {
   const p: ProductWithStand = product ?? {
     id: "sample",
     name: "Sample Snack",
@@ -34,22 +36,32 @@ export default function ProductCard({ product }: Props) {
   }
 
   return (
-    <Card className="overflow-hidden h-full">
+    <Card className="group overflow-hidden h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader className="p-0 -mt-7 h-[250px] relative">
         {/* <Link href={`/products/${p.slug}`} className="block bg-amber-300 h-full"> */}
           <Image
             src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
             alt={`${p.name} image`}
             fill={true}
-            className="h-40 w-full object-cover"
+            className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
+          <div className="absolute top-2 right-2 transform transition-transform duration-300 group-hover:scale-110">
+            <WishlistButton
+              productName={p.name} 
+              productId={p.id} 
+              variant={wishlistVariant}
+              className="bg-white/90 backdrop-blur-sm shadow-md border border-white/20" 
+              size="sm"
+              showToast={true}
+            />
+          </div>
        {/* </Link> */}
       </CardHeader>
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <CardTitle className="text-base leading-tight">
-              <Link href={`/products/${p.slug}`} className="hover:underline">
+              <Link href={`/products/${p.slug}`} className="hover:underline transition-colors duration-200 hover:text-emerald-600">
                 {p.name}
               </Link>
             </CardTitle>
@@ -63,11 +75,11 @@ export default function ProductCard({ product }: Props) {
         <div className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.description}</div>
       </CardContent>
       <CardFooter className="flex items-center justify-between p-4 pt-0">
-        <Link href={`/stands/${p.stand.slug}`} className="inline-flex items-center gap-1 text-sm hover:underline">
+        <Link href={`/stands/${p.stand.slug}`} className="inline-flex items-center gap-1 text-sm hover:underline transition-colors duration-200 hover:text-emerald-600">
           <Store className="h-3.5 w-3.5" />
           <span>{p.stand.name}</span>
         </Link>
-        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200 transition-colors duration-200 hover:bg-emerald-100">
           {p.stand.className}
         </Badge>
       </CardFooter>

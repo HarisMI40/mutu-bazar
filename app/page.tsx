@@ -53,7 +53,7 @@ export default function HomePage() {
               <Badge
                 key={c}
                 onClick={() => quickFilter(c)}
-                className="cursor-pointer"
+                className="cursor-pointer transition-all duration-200 hover:scale-102"
                 variant={q === c ? "default" : "secondary"}
               >
                 {c}
@@ -62,8 +62,12 @@ export default function HomePage() {
           </div>
 
           <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {items.map((p, index) => (
+              <ProductCard 
+                key={p.id} 
+                product={p} 
+                wishlistVariant={"default"}
+              />
             ))}
           </div>
 
