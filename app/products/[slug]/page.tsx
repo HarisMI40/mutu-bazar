@@ -10,11 +10,12 @@ import { Separator } from "@/components/ui/separator"
 import { Store, UtensilsCrossed, ChevronLeft } from "lucide-react"
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
-export default function ProductDetailPage({ params }: PageProps) {
-  const product = getProductBySlug(params.slug)
+export default async function ProductDetailPage({ params }: PageProps) {
+  const {slug} = await params;
+  const product = await getProductBySlug(slug)
 
   if (!product) {
     return (
