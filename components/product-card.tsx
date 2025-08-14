@@ -46,7 +46,8 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
             className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <div className="absolute top-2 right-2 transform transition-transform duration-300 group-hover:scale-110">
-            <WishlistButton 
+            <WishlistButton
+              productName={p.name} 
               productId={p.id} 
               variant={wishlistVariant}
               className="bg-white/90 backdrop-blur-sm shadow-md border border-white/20" 
