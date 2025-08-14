@@ -62,7 +62,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p, index) => (
+            {items.map((p) => (
               <ProductCard 
                 key={p.id} 
                 product={p} 

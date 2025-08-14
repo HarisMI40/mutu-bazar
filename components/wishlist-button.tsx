@@ -3,8 +3,11 @@
 import { Heart, Sparkles } from "lucide-react";
 import { useWishlist } from "@/lib/wishlist";
 import { cn } from "@/lib/utils";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner"; // Import toast dari sonner
+import { useRouter } from "next/navigation";
+import { BProgress } from '@bprogress/core';
+
 
 type Props = {
   productId: string;
@@ -27,6 +30,7 @@ export default function WishlistButton({
   const [isAnimating, setIsAnimating] = useState(false);
   const [justToggled, setJustToggled] = useState(false);
   const [showToastMessage, setShowToastMessage] = useState(false);
+  const router = useRouter();
 
   if (!isLoaded) {
     return null;
@@ -64,7 +68,8 @@ export default function WishlistButton({
         action: {
           label: "Lihat Wishlist",
           onClick: () => {
-            window.location.href = "/wishlist";
+            BProgress.start();
+            router.push('/wishlist');
           },
         },
       });
