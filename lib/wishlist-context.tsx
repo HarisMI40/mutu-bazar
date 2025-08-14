@@ -36,7 +36,7 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
         const parsed = JSON.parse(stored)
         console.log(`[WishlistProvider] Parsed data:`, parsed)
         
-        const items: WishlistItem[] = parsed.map((item: any) => ({
+        const items: WishlistItem[] = parsed.map((item: WishlistItem) => ({
           ...item,
           addedAt: new Date(item.addedAt)
         }))
