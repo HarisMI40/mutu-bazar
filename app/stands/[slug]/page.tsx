@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
 import { getStandBySlug, getProductsByStand } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
@@ -8,6 +9,39 @@ import { ChevronLeft, Users, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 type PageProps = { params:  Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const stand = getStandBySlug(slug)
+
+  if (!stand) {
+    return {
+      title: "Stand Not Found",
+      description: "The requested stand could not be found.",
+    }
+  }
+
+  const products = getProductsByStand(stand.id)
+  const productCount = products.length
+
+  return {
+    title: `${stand.name} - ${stand.className}`,
+    description: `${stand.description} Browse ${productCount} products from ${stand.className} food stand.${stand.location ? ` Located at ${stand.location}.` : ''}`,
+    keywords: [stand.name, stand.className, "food stand", "school", ...(stand.students || [])],
+    openGraph: {
+      title: `${stand.name} | Mutu Bazar`,
+      description: `${stand.description} Browse ${productCount} products from ${stand.className} food stand.`,
+      images: stand.bannerImage ? [stand.bannerImage] : undefined,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${stand.name} | Mutu Bazar`,
+      description: `${stand.description} Browse ${productCount} products from ${stand.className} food stand.`,
+      images: stand.bannerImage ? [stand.bannerImage] : undefined,
+    },
+  }
+}
 
 export default async function StandDetailPage({ params }: PageProps) {
   const {slug} = await params
