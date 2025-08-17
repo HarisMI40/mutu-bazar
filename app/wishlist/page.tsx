@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button"
 import { Trash2, Heart } from "lucide-react"
 import Link from "next/link"
 import SiteHeader from "@/components/site-header"
+import { useDocumentTitle } from "@/lib/use-document-title"
 
 export default function WishlistPage() {
   const { wishlistItems, clearWishlist, isLoaded } = useWishlist()
+
+  useDocumentTitle(`My Wishlist${isLoaded ? ` (${wishlistItems.length})` : ''}`)
 
   if (!isLoaded) {
     return (

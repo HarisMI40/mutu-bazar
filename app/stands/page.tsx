@@ -1,6 +1,17 @@
+import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
 import StandCard from "@/components/stand-card"
 import { getAllStands, getProductsByStand } from "@/lib/data"
+
+export const metadata: Metadata = {
+  title: "All Stands",
+  description: "Explore all food stands from 12th-grade classes. Discover what each stand offers and find your favorite snacks.",
+  keywords: ["food stands", "12th grade", "classes", "snacks", "school marketplace"],
+  openGraph: {
+    title: "All Stands | Mutu Bazar",
+    description: "Explore all food stands from 12th-grade classes. Discover what each stand offers and find your favorite snacks.",
+  },
+}
 
 export default function StandsIndexPage() {
   const stands = getAllStands()

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
 import { getProductBySlug, getProductsByStand } from "@/lib/data"
 import { formatCurrency } from "@/lib/format"
@@ -11,6 +12,36 @@ import { Store, UtensilsCrossed, ChevronLeft } from "lucide-react"
 
 type PageProps = {
   params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const product = await getProductBySlug(slug)
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      description: "The requested product could not be found.",
+    }
+  }
+
+  return {
+    title: `${product.name} - ${product.stand.name}`,
+    description: `${product.description} Available at ${product.stand.name} (${product.stand.className}) for ${formatCurrency(product.price, "en-US", "IDR")}.`,
+    keywords: [product.name, product.category, product.stand.name, product.stand.className, ...(product.tags || [])],
+    openGraph: {
+      title: `${product.name} | Mutu Bazar`,
+      description: `${product.description} Available at ${product.stand.name} for ${formatCurrency(product.price, "en-US", "IDR")}.`,
+      images: product.image ? [`/image/products/${product.image}`] : undefined,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | Mutu Bazar`,
+      description: `${product.description} Available at ${product.stand.name} for ${formatCurrency(product.price, "en-US", "IDR")}.`,
+      images: product.image ? [`/image/products/${product.image}`] : undefined,
+    },
+  }
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
