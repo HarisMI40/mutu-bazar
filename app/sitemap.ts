@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getAllProducts, getAllStands } from '@/lib/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://mutu-bazar.vercel.app'
+  const baseUrl = 'https://bazar.smkmutucikampek.sch.id'
   
   const products = getAllProducts()
   const stands = getAllStands()

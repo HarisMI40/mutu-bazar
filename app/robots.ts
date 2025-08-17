@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/'],
     },
-    sitemap: 'https://mutu-bazar.vercel.app/sitemap.xml',
+    sitemap: 'https://bazar.smkmutucikampek.sch.id/sitemap.xml',
   }
 }

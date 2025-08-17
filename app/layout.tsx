@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Mutu Bazar",
     default: "Mutu Bazar - Discover Snacks from 12th Grade Stands",
   },
-  metadataBase: new URL('https://mutu-bazar.vercel.app'),
+  metadataBase: new URL('https://bazar.smkmutucikampek.sch.id'),
   description: "Browse and discover delicious snacks offered by 12th-grade stands. A marketplace for students from 10th to 12th grade to explore and purchase quality food items.",
   keywords: ["snacks", "food", "school", "marketplace", "12th grade", "stands", "students"],
   authors: [{ name: "Mutu Bazar Team" }],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://mutu-bazar.vercel.app",
+    url: "https://bazar.smkmutucikampek.sch.id",
     siteName: "Mutu Bazar",
     title: "Mutu Bazar - Discover Snacks from 12th Grade Stands",
     description: "Browse and discover delicious snacks offered by 12th-grade stands. A marketplace for students from 10th to 12th grade to explore and purchase quality food items.",
