@@ -7,11 +7,14 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { searchProducts, getAllProducts } from "@/lib/data"
+import { useDocumentTitle } from "@/lib/use-document-title"
 
 export default function HomePage() {
   const [q, setQ] = useState("")
   const all = useMemo(() => getAllProducts(), [])
   const items = useMemo(() => (q.trim() ? searchProducts(q) : all), [q, all])
+
+  useDocumentTitle(q.trim() ? `Search: ${q}` : "Discover Snacks")
 
   const categories = useMemo(() => {
     const set = new Set(all.map((i) => i.category))
