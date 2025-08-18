@@ -25,13 +25,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     template: "%s | Mutu Bazar",
-    default: "Mutu Bazar - Discover Snacks from 12th Grade Stands",
+    default: "Mutu Bazar - Peta Kuliner Bazarmu",
   },
   metadataBase: new URL('https://bazar.smkmutucikampek.sch.id'),
-  description: "Browse and discover delicious snacks offered by 12th-grade stands. A marketplace for students from 10th to 12th grade to explore and purchase quality food items.",
-  keywords: ["snacks", "food", "school", "marketplace", "12th grade", "stands", "students"],
-  authors: [{ name: "Mutu Bazar Team" }],
-  creator: "Mutu Bazar",
+  description: "Temukan Jajanan Incaranmu Sebelum Kehabisan.",
+  keywords: ["bazar sekolah", "jajanan sekolah", "smk mutu cikampek", "smks ti muhammadiyah cikampek", "smk ti muhammadiyah cikampek", "bazar", "daftar jajanan", "lokasi stan bazar", "rpl", 'event sekolah', "kuliner siswa", "karya siswa RPL", "Cikampek"],
+  authors: [{ name: "RPL-DEV-GEN-9" }],
+  creator: "RPL-DEV-GEN-9",
   publisher: "Mutu Bazar",
   robots: {
     index: true,
@@ -42,21 +42,21 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "https://bazar.smkmutucikampek.sch.id",
     siteName: "Mutu Bazar",
-    title: "Mutu Bazar - Discover Snacks from 12th Grade Stands",
-    description: "Browse and discover delicious snacks offered by 12th-grade stands. A marketplace for students from 10th to 12th grade to explore and purchase quality food items.",
+    title: "Mutu Bazar - Peta Kuliner Bazarmu",
+    description: "Temukan Jajanan Incaranmu Sebelum Kehabisan.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Mutu Bazar - Student Marketplace",
+        alt: "Mutu Bazar - Peta Kuliner Bazarmu",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mutu Bazar - Discover Snacks from 12th Grade Stands",
-    description: "Browse and discover delicious snacks offered by 12th-grade stands. A marketplace for students from 10th to 12th grade to explore and purchase quality food items.",
+    title: "Mutu Bazar - Peta Kuliner Bazarmu",
+    description: "Temukan Jajanan Incaranmu Sebelum Kehabisan.",
     images: ["/og-image.png"],
   }
 };
