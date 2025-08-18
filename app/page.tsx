@@ -19,7 +19,7 @@ export default function HomePage() {
   const all = useMemo(() => getAllProducts(), [])
   const items = useMemo(() => (q.trim() ? searchProducts(q) : all), [q, all])
 
-  useDocumentTitle(q.trim() ? `Search: ${q}` : "Discover Snacks")
+  useDocumentTitle(q.trim() ? `Search: ${q}` : "Peta Kuliner Bazarmu")
 
   const categories = useMemo(() => {
     const set = new Set(all.map((i) => i.category))
@@ -40,6 +40,27 @@ export default function HomePage() {
       </Header>
       <MainSection>
         <section className="flex flex-col gap-4">
+
+          <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 className="text-2xl font-semibold">Peta Kuliner BazarMu</h1>
+              <p className="text-sm text-muted-foreground">
+                Temukan Jajanan Incaranmu Sebelum Kehabisan.
+              </p>
+            </div>
+            <div className="flex w-full gap-2 md:w-80">
+              <Input
+                placeholder="Search by name, category, stand..."
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                aria-label="Search products"
+              />
+              <Button variant="outline" onClick={() => setQ("")} disabled={!q} aria-label="Clear search">
+                Clear
+              </Button>
+            </div>
+          </div>
+
 
           <div className="flex flex-wrap items-center gap-2">
             {/* <span className="text-xs text-muted-foreground">Quick filters:</span> */}

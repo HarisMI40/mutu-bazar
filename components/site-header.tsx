@@ -1,11 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { GraduationCap, Store, Heart } from "lucide-react"
+import { Store, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
 import { useWishlist } from "@/lib/wishlist"
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
 export default function SiteHeader() {
   const pathname = usePathname()
@@ -21,8 +22,8 @@ export default function SiteHeader() {
     <header className="border-b bg-background/95 supports-[backdrop-filter]:bg-background/60 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <GraduationCap className="h-5 w-5 text-emerald-600" />
-          <span className="tracking-tight">School Bazaar</span>
+          <Image src="/bazar-logo.png" width={30} height={30} alt="logo" />
+          <span className="tracking-tight text-emerald-600">MUTU Bazar</span>
         </Link>
         <nav className="ml-2 hidden sm:flex items-center gap-1">
           {nav.map((item) => {
@@ -40,7 +41,6 @@ export default function SiteHeader() {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          {/* Wishlist Button */}
           <Link href="/wishlist">
             <Button variant="ghost" className="relative h-8 w-8 p-0">
               <Heart className={cn(
@@ -56,7 +56,7 @@ export default function SiteHeader() {
           </Link>
           
           <Store className="h-4 w-4 text-muted-foreground" />
-          <span className="text-xs text-muted-foreground hidden sm:inline">Support Class of 12th Grade</span>
+          <span className="text-xs text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
         </div>
       </div>
     </header>
