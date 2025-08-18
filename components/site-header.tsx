@@ -19,7 +19,6 @@ export default function SiteHeader() {
   ]
 
   return (
-    // <header className="border-b bg-background/95 supports-[backdrop-filter]:bg-background/60 backdrop-blur">
      <header className="relative z-50 bg-emerald-600 lg:bg-transparent">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
