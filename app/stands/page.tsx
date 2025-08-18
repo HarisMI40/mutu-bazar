@@ -3,7 +3,6 @@ import StandCard from "@/components/stand-card"
 import { getAllStands, getProductsByStand } from "@/lib/data"
 import Navigation from "../_component/navigation"
 import Header from "../_component/header"
-import { Input } from "@/components/ui/input"
 import MainSection from "../_component/mainSection"
 import HeroStand from "../_component/heroStand"
 
