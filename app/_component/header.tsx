@@ -1,12 +1,17 @@
 import SiteHeader from '@/components/site-header'
+import { cn } from '@/lib/utils'
 import React from 'react'
+interface propsHeader{
+  children: React.ReactNode,
+  className? : string
+}
 
-const Header = ({children} :{children: React.ReactNode}) => {
+const Header = (props:propsHeader) => {
   return (
-    <div className="relative w-full z-0 bg-[#009966] lg:bg-transparent">
+    <div className={cn("relative w-full z-0 bg-[#009966] lg:bg-transparent", props.className)}>
       <SiteHeader />
 
-      {children}
+      {props.children}
 
     </div>
   )
