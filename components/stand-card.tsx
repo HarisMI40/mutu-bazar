@@ -24,15 +24,14 @@ export default function StandCard({ stand, productCount = 0 }: Props) {
   }
 
   return (
-    <Card className="overflow-hidden h-full">
-      <CardHeader className="p-0">
+    <Card className="overflow-hidden h-full group transition-shadow hover:shadow-lg">
+      <CardHeader className="p-0 -mt-7 h-[140px] lg:h-[250px] relative">
         <Link href={`/stands/${s.slug}`} className="block">
           <Image
             src={s.bannerImage || "/placeholder.svg"}
             alt={`${s.name} banner`}
-            width={800}
-            height={240}
-            className="h-32 w-full object-cover"
+            fill={true}
+            className="h-20 lg:h-40 w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
       </CardHeader>

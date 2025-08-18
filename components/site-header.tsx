@@ -19,11 +19,12 @@ export default function SiteHeader() {
   ]
 
   return (
-    <header className="border-b bg-background/95 supports-[backdrop-filter]:bg-background/60 backdrop-blur">
+     <header className="relative z-50 bg-emerald-600 lg:bg-transparent">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Image src="/bazar-logo.png" width={30} height={30} alt="logo" />
-          <span className="tracking-tight text-emerald-600">MUTU Bazar</span>
+          <Image src="/bazar-logo.png" width={30} height={30} alt="logo" className="hidden lg:block" />
+          <Image src="/bazar-logo-mobile.png" width={30} height={30} alt="logo" className="block lg:hidden" />
+          <span className="tracking-tight text-white lg:text-emerald-600">Mutu Bazar</span>
         </Link>
         <nav className="ml-2 hidden sm:flex items-center gap-1">
           {nav.map((item) => {
@@ -45,7 +46,7 @@ export default function SiteHeader() {
             <Button variant="ghost" className="relative h-8 w-8 p-0">
               <Heart className={cn(
                 "h-4 w-4",
-                pathname === "/wishlist" ? "fill-red-500 text-red-500" : "text-muted-foreground"
+                pathname === "/wishlist" ? "fill-red-500 text-red-500" : "text-white lg:text-muted-foreground"
               )} />
               {isLoaded && wishlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center">
@@ -55,7 +56,7 @@ export default function SiteHeader() {
             </Button>
           </Link>
           
-          <Store className="h-4 w-4 text-muted-foreground" />
+          <Store className="h-4 w-4 text-white lg:text-muted-foreground" />
           <span className="text-xs text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
         </div>
       </div>

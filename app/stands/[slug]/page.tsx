@@ -80,7 +80,7 @@ export default async function StandDetailPage({ params }: PageProps) {
             alt={`${stand.name} banner`}
             width={1200}
             height={360}
-            className="h-48 w-full object-cover"
+            className="h-72 w-full object-cover"
           />
           <div className="p-4 md:p-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
