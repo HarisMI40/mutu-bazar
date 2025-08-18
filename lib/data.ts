@@ -9,7 +9,7 @@ const stands: Stand[] = [
     location: "Lapangan Volly",
     description:
       "Menu menu terbaik didalam bazar kami!",
-    bannerImage: "/placeholder.svg?height=360&width=1200",
+    bannerImage: "/image/products/stand-verly.jpg",
     students: ["Verlyza", "Aditya", "Divana", "Jesika","Razy","Vhika"],
   },
   {
