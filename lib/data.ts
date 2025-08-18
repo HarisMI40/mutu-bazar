@@ -19,7 +19,7 @@ const stands: Stand[] = [
     className: "12 RPL 2",
     location: "Lapangan Volly",
     description: "Savory favorites and refreshing drinks from 12B Social. Come support our class projects!",
-    bannerImage: "/image/products/Logo.jpeg",
+    bannerImage: "/image/products/stand-kiya.jpg",
     students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Halimah"],
   },
 ]
