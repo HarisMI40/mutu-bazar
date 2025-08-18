@@ -43,8 +43,8 @@ export default function HomePage() {
 
           <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-2xl font-semibold">Peta Kuliner BazarMu</h1>
-              <p className="text-sm text-muted-foreground">
+              <h1 className="text-lg lg:text-2xl font-semibold">Peta Kuliner BazarMu</h1>
+              <p className="text-xs lg:text-sm text-muted-foreground">
                 Temukan Jajanan Incaranmu Sebelum Kehabisan.
               </p>
             </div>
