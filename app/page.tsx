@@ -45,7 +45,7 @@ export default function HomePage() {
             </div>
             <div className="flex w-full gap-2 md:w-80">
               <Input
-                placeholder="Search by name, category, stand..."
+                placeholder="Cari Berdasarkan Nama, kategori atau Stand"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 aria-label="Search products"
