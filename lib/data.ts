@@ -11,6 +11,9 @@ const stands: Stand[] = [
       "Menu menu terbaik didalam bazar kami!",
     bannerImage: "/image/products/stand-verly.jpg",
     students: ["Verlyza", "Aditya", "Divana", "Jesika","Razy","Vhika"],
+    contact : {
+      wa : "6285156477565"
+    }
   },
   {
     id: "st-2",
@@ -21,6 +24,9 @@ const stands: Stand[] = [
     description: "Savory favorites and refreshing drinks from 12B Social. Come support our class projects!",
     bannerImage: "/image/products/stand-kiya.jpg",
     students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Halimah"],
+    contact : {
+      wa : "6289695203795"
+    }
   },
 ]
 
