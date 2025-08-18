@@ -36,8 +36,8 @@ function CarouselBanner() {
       <CarouselContent>
         {SlideHero.map((image, index) => (
           <CarouselItem key={index}>
-            <div className='relative w-[95%] lg:w-min lg:h-[400px] aspect-6/2 rounded-4xl'>
-              <Image src={`/image/hero/${image}`} fill alt="hero" className='rounded' />
+            <div className='relative w-full lg:w-min lg:h-[400px] aspect-6/2 rounded-4xl'>
+              <Image src={`/image/hero/${image}`} fill alt="hero" className='rounded mx-auto' />
             </div>
           </CarouselItem>
         ))}
