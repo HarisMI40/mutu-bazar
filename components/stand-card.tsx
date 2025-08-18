@@ -32,7 +32,7 @@ export default function StandCard({ stand, productCount = 0 }: Props) {
             alt={`${s.name} banner`}
             width={800}
             height={240}
-            className="h-32 w-full object-cover"
+            className="h-80 w-full object-cover"
           />
         </Link>
       </CardHeader>

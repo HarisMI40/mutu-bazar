@@ -19,8 +19,8 @@ const stands: Stand[] = [
     className: "12 RPL 2",
     location: "Lapangan Volly",
     description: "Savory favorites and refreshing drinks from 12B Social. Come support our class projects!",
-    bannerImage: "/placeholder.svg?height=360&width=1200",
-    students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Divia"],
+    bannerImage: "/image/products/Logo.jpeg",
+    students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Halimah"],
   },
 ]
 
@@ -40,9 +40,9 @@ const products: Product[] = [
     id: "pd-2",
     name: "Bunny pudding",
     slug: "bunny-pudding",
-    price: 5000,
+    price: 4000,
     description: "pudding lembut dengan topping pudding berbentuk kelinci lucu, disiram fla manis yang creamy.",
-    category: "makanan manis",
+    category: "Cemilan manis",
     image: "produk2.jpeg",
     standId: "st-2",
     tags: ["Manis","Kenyal"],
@@ -88,7 +88,7 @@ const products: Product[] = [
     price: 5000,
     description: "Jelly dengan variasi warna indah ditambah campuran vla dan yogurt bisa bikin mood kamu naik!",
     category: "Cemilan",
-    image: "",
+    image: "saladjelly.jpg",
     standId: "st-1",
     tags: ["Manis","Lembut"]
   },
@@ -99,7 +99,7 @@ const products: Product[] = [
     price: 8000,
     description: "Sandwich isian telur, selada, timun, dan saus mentai ala piknik bikin nagih!",
     category: "Cemilan",
-    image: "",
+    image: "picnicsandwitch.jpg",
     standId: "st-1",
     tags: ["Gurih"]
   },
@@ -109,8 +109,8 @@ const products: Product[] = [
     slug: "mochi-bites",
     price: 8000,
     description: "Mochi mini dilengkapi dengan saus cokelat serta crumble bisa dinikmati sendiri atau bersama teman!",
-    category: "Cemilan",
-    image: "",
+    category: "Cemilan Manis",
+    image: "mochibites.jpg",
     standId: "st-1",
     tags: ["Manis","Kenyal"]
   },
@@ -121,7 +121,7 @@ const products: Product[] = [
     price: 7000,
     description: "Makaroni telur jajanan yang wajib dibeli kalau lagi pengen yang gurih-gurih!",
     category: "Cemilan",
-    image: "",
+    image: "makaronitelur.jpg",
     standId: "st-1",
     tags: ["Gurih"]
   },
@@ -132,7 +132,7 @@ const products: Product[] = [
     price: 5000,
     description: "Warna dan bentuknya boleh terlihat seperti air putih biasa, tapi, jangan salah! Karena ini minuman ajaib yang berubah rasa kalau diminum :)",
     category: "Minuman",
-    image: "",
+    image: "magicwater.jpg",
     standId: "st-1",
     tags: ["Manis"]
   },
