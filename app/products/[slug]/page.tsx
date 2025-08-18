@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import ProductCard from "@/components/product-card"
 import { Separator } from "@/components/ui/separator"
 import { Store, UtensilsCrossed, ChevronLeft } from "lucide-react"
+import { WhatsappMonochromeIcon } from "@/components/icons/WhatsappIcon"
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -114,16 +115,20 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   <div className="text-muted-foreground">{product.stand.className}</div>
                 </div>
               </div>
-              <Link href={`/stands/${product.stand.slug}`}>
-                <Button className="bg-emerald-600 hover:bg-emerald-600">View Stand</Button>
+              <Link href={`https://wa.me/${product?.stand?.contact?.wa}?text=Haloo ka, aku mau ${product.name} nya`} target="_blank">
+                <Button className="bg-emerald-600 hover:bg-emerald-600/85 hover:cursor-pointer active:bg-emerald-400"> <WhatsappMonochromeIcon /> Chat Penjual</Button>
               </Link>
+
             </div>
+                <p className="text-xs mt-2 text-emerald-600">
+                *Pemesanan COD (Cash on Delivery) dikenakan biaya ongkir sebesar Rp. 1.000.
+                </p>
           </div>
         </div>
 
         {siblings.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-lg font-semibold">More from {product.stand.name}</h2>
+            <h2 className="text-lg font-semibold">Produk Lain Dari {product.stand.name}</h2>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {siblings.map((p) => (
                 <ProductCard
