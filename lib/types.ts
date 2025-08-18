@@ -28,3 +28,20 @@ export type WishlistItem = {
   productId: string
   addedAt: Date
 }
+
+export type BundleProduct = {
+  id: string
+  name: string
+  description: string
+  originalPrice: number
+  discountedPrice: number
+  productIds: string[]
+  standId: string
+  image?: string
+  badge?: string
+}
+
+export type BundleProductWithProducts = BundleProduct & {
+  products: Product[]
+  stand: Stand
+}

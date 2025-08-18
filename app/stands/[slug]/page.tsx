@@ -2,10 +2,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
-import { getStandBySlug, getProductsByStand } from "@/lib/data"
+import { getStandBySlug, getProductsByStand, getBundlesByStand } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
 import ProductCard from "@/components/product-card"
-import { ChevronLeft, Users, MapPin } from "lucide-react"
+import BundleCard from "@/components/bundle-card"
+import { ChevronLeft, Users, MapPin, Package, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 type PageProps = { params:  Promise<{ slug: string }> }
@@ -67,6 +68,7 @@ export default async function StandDetailPage({ params }: PageProps) {
   }
 
   const products = getProductsByStand(stand.id)
+  const bundles = getBundlesByStand(stand.id)
 
   return (
     <div className="min-h-screen">
@@ -115,9 +117,39 @@ export default async function StandDetailPage({ params }: PageProps) {
           </div>
         </div>
 
-        <section className="mt-6">
-          <h2 className="text-lg font-semibold">Products</h2>
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Bundle Products Section */}
+        {bundles.length > 0 && (
+          <section className="mt-6">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="p-2 rounded-lg bg-gradient-to-r from-primary/10 to-secondary/10">
+                <Package className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold">Paket Hemat</h2>
+                <p className="text-sm text-muted-foreground">Dapatkan lebih banyak dengan harga lebih hemat!</p>
+              </div>
+              <div className="ml-auto">
+                <Badge variant="secondary" className="bg-gradient-to-r from-orange-100 to-red-100 text-orange-700 border-orange-200">
+                  <Sparkles className="h-3 w-3 mr-1" />
+                  Penawaran Spesial
+                </Badge>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {bundles.map((bundle) => (
+                <BundleCard key={bundle.id} bundle={bundle} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="mt-8">
+          <div className="flex items-center gap-2 mb-4">
+            <h2 className="text-xl font-bold">Produk Individual</h2>
+            <Badge variant="outline">{products.length} produk</Badge>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
               <ProductCard
                 key={p.id}

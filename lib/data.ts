@@ -1,4 +1,4 @@
-import type { Product, Stand, ProductWithStand } from "./types"
+import type { Product, Stand, ProductWithStand, BundleProduct, BundleProductWithProducts } from "./types"
 
 const stands: Stand[] = [
   {
@@ -22,6 +22,49 @@ const stands: Stand[] = [
     bannerImage: "/placeholder.svg?height=360&width=1200",
     students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Divia"],
   },
+]
+
+const bundleProducts: BundleProduct[] = [
+  {
+    id: "bundle-1",
+    name: "(DEMO) Paket Hemat Whimsy",
+    description: "Kombinasi sempurna cemilan dan minuman untuk menemani hari-harimu!",
+    originalPrice: 18000,
+    discountedPrice: 15000,
+    productIds: ["pd-1", "pd-2", "pd-3"],
+    standId: "st-2",
+    badge: "HEMAT 17%"
+  },
+  {
+    id: "bundle-2", 
+    name: "(DEMO) Paket Pedas Mantap",
+    description: "Untuk kamu yang suka sensasi pedas dan gurih yang nagih!",
+    originalPrice: 10000,
+    discountedPrice: 8000,
+    productIds: ["pd-4", "pd-5"],
+    standId: "st-2",
+    badge: "HEMAT 20%"
+  },
+  {
+    id: "bundle-3",
+    name: "(DEMO) Paket Picnic Lengkap",
+    description: "Paket makanan lengkap untuk pengalaman piknik yang tak terlupakan!",
+    originalPrice: 26000,
+    discountedPrice: 22000,
+    productIds: ["pd-6", "pd-7", "pd-8", "pd-10"],
+    standId: "st-1",
+    badge: "HEMAT 15%"
+  },
+  {
+    id: "bundle-4",
+    name: "(DEMO) Paket Gurih Spesial",
+    description: "Kombinasi cemilan gurih yang bikin kamu ketagihan!",
+    originalPrice: 15000,
+    discountedPrice: 13000,
+    productIds: ["pd-7", "pd-9"],
+    standId: "st-1",
+    badge: "HEMAT 13%"
+  }
 ]
 
 const products: Product[] = [
@@ -178,4 +221,22 @@ export function searchProducts(q: string): ProductWithStand[] {
 
 export function getProductsByIds(productIds: string[]): ProductWithStand[] {
   return getAllProducts().filter(product => productIds.includes(product.id))
+}
+
+export function getBundlesByStand(standId: string): BundleProductWithProducts[] {
+  return bundleProducts
+    .filter(bundle => bundle.standId === standId)
+    .map(bundle => ({
+      ...bundle,
+      products: products.filter(p => bundle.productIds.includes(p.id)),
+      stand: stands.find(s => s.id === standId)!
+    }))
+}
+
+export function getAllBundles(): BundleProductWithProducts[] {
+  return bundleProducts.map(bundle => ({
+    ...bundle,
+    products: products.filter(p => bundle.productIds.includes(p.id)),
+    stand: stands.find(s => s.id === bundle.standId)!
+  }))
 }
