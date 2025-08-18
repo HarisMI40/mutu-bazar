@@ -31,9 +31,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen relative">
       <Header>
-        <div className='px-2 block lg:hidden'>
-          <Input className='bg-white' placeholder="Cari Produk" />
-        </div>
         <Hero />
       </Header>
       <MainSection>
