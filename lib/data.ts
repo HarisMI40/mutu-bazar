@@ -32,7 +32,7 @@ const products: Product[] = [
     price: 7000,
     description: "Renyah di luar, lembut di dalam, disajikan dengan saus keju creamy yang gurih.",
     category: "Cemilan",
-    image: "produk1.jpeg",
+    image: "Produk1.jpeg",
     standId: "st-2",
     tags: ["Gurih"],
   },

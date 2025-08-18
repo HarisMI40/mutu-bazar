@@ -76,7 +76,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="border rounded-lg overflow-hidden">
             <Image
-              src={product.image ? `/image/products/${product.image}` : "/placeholder.svg"}
+              src={product.image ? `/image/products/${product.image}` : "/image/products/default-food.png"}
               alt={`${product.name} image`}
               width={800}
               height={600}
