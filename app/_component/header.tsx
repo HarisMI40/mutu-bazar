@@ -1,5 +1,5 @@
+import SiteHeader from '@/components/site-header'
 import React from 'react'
-import SiteHeader from './site-header'
 
 const Header = ({children} :{children: React.ReactNode}) => {
   return (
