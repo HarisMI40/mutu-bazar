@@ -40,7 +40,7 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
       <CardHeader className="p-0 -mt-7 h-[180px] lg:h-[250px] relative">
         {/* <Link href={`/products/${p.slug}`} className="block bg-amber-300 h-full"> */}
         <Image
-          src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
+          src={p.image ? `/image/products/${p.image}` : "/image/products/default-food.png"}
           alt={`${p.name} image`}
           fill={true}
           className="h-20 lg:h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
