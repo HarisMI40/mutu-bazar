@@ -1,3 +1,7 @@
+interface contact {
+  wa : string
+}
+
 export type Stand = {
   id: string
   name: string
@@ -7,6 +11,7 @@ export type Stand = {
   description: string
   bannerImage: string
   students?: string[]
+  contact? : contact
 }
 
 export type Product = {
