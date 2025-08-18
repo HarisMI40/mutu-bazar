@@ -36,15 +36,16 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
   }
 
   return (
-    <Card className="group overflow-hidden h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <CardHeader className="p-0 -mt-7 h-[180px] lg:h-[250px] relative">
+    <Card className="group overflow-hidden h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1 gap-3 lg:gap-6 rounded-none lg:rounded">
+      <CardHeader className="p-0 -mt-7 h-[140px] lg:h-[250px] relative">
         {/* <Link href={`/products/${p.slug}`} className="block bg-amber-300 h-full"> */}
         <Image
           src={p.image ? `/image/products/${p.image}` : "/image/products/default-food.png"}
           alt={`${p.name} image`}
           fill={true}
-          className="h-20 lg:h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-20 lg:h-40 w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
         />
+          {/* </Link> */}
         <div className="absolute top-2 right-2 transform transition-transform duration-300 group-hover:scale-110">
           <WishlistButton
             productName={p.name}
@@ -55,13 +56,13 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
             showToast={true}
           />
         </div>
-        {/* </Link> */}
+      
       </CardHeader>
       <CardContent className="p-0 px-2 lg:p-4">
         <div className="flex flex-col lg:flex-row items-start lg:justify-between gap-3">
           <div>
             <CardTitle className="text-muted-foreground lg:text-black leading-tight">
-              <Link href={`/products/${p.slug}`} className="hover:underline transition-colors duration-200 hover:text-emerald-600">
+              <Link href={`/products/${p.slug}`} className="hover:underline transition-colors duration-200 hover:text-emerald-600 text-sm lg:text-base">
                 {p.name}
               </Link>
             </CardTitle>
@@ -70,17 +71,17 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
               <span>{p.category}</span>
             </div>
           </div>
-          <div className="text-emerald-700 font-semibold">{formatCurrency(p.price, "id-ID", "IDR")}</div>
+          <div className="text-emerald-700 font-semibold text-xs lg:text-base">{formatCurrency(p.price, "id-ID", "IDR")}</div>
         </div>
         <div className="mt-2 hidden lg:block line-clamp-2 text-sm text-muted-foreground">{p.description}</div>
       </CardContent>
       
       <CardFooter className="flex flex-col lg:flex-row gap-2 lg:gap-0 items-start lg:items-center justify-between pl-2 lg:p-4 pt-0">
         <Link href={`/stands/${p.stand.slug}`} className="inline-flex items-center gap-1 text-sm hover:underline transition-colors duration-200 hover:text-emerald-600">
-          <Store className="h-3.5 w-3.5" />
-          <span>{p.stand.name}</span>
+          <Store className="h-3.5 w-3.5 text-muted-foreground" />
+          <span className="text-xs lg:text-base text-muted-foreground">{p.stand.name}</span>
         </Link>
-        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200 transition-colors duration-200 hover:bg-emerald-100">
+        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 border-emerald-200 transition-colors duration-200 hover:bg-emerald-100 text-xs lg:text-base">
           {p.stand.className}
         </Badge>
       </CardFooter>
