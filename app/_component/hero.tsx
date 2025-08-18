@@ -1,8 +1,4 @@
-import React from 'react'
-import SiteHeader from './site-header'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 
 const Hero = () => {
   return (
