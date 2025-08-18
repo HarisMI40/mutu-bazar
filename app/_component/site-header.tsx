@@ -39,7 +39,7 @@ export default function SiteHeader() {
           </Link>
 
           <Store className="h-4 w-4 text-white lg:text-muted-foreground" />
-          <span className="text-xs text-muted-foreground hidden sm:inline">Support Class of 12th Grade</span>
+          <span className="text-xs text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
         </div>
       </div>
     </header>
