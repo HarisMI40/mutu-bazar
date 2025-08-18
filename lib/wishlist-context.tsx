@@ -27,20 +27,16 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
-    console.log(`[WishlistProvider] Loading wishlist from localStorage...`)
     const stored = localStorage.getItem(STORAGE_KEY)
-    console.log(`[WishlistProvider] Stored data:`, stored)
     
     if (stored) {
       try {
         const parsed = JSON.parse(stored)
-        console.log(`[WishlistProvider] Parsed data:`, parsed)
         
         const items: WishlistItem[] = parsed.map((item: WishlistItem) => ({
           ...item,
           addedAt: new Date(item.addedAt)
         }))
-        console.log(`[WishlistProvider] Loaded wishlist items:`, items)
         setWishlistItems(items)
       } catch (error) {
         console.error("[WishlistProvider] Error parsing wishlist from localStorage:", error)
@@ -51,13 +47,11 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
 
   useEffect(() => {
     if (isLoaded) {
-      console.log(`[WishlistProvider] Saving to localStorage:`, wishlistItems)
       localStorage.setItem(STORAGE_KEY, JSON.stringify(wishlistItems))
     }
   }, [wishlistItems, isLoaded])
 
   const addToWishlist = (productId: string) => {
-    console.log(`[WishlistProvider] Request to add product ${productId}`)
     setWishlistItems(prev => {
       // Check if product already exists in current state
       const existingItem = prev.find(item => item.productId === productId)
@@ -82,18 +76,14 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
   }
 
   const removeFromWishlist = (productId: string) => {
-    console.log(`[WishlistProvider] Removing product ${productId} from wishlist`)
     setWishlistItems(prev => {
-      console.log(`[WishlistProvider] Previous wishlist items before removal:`, prev)
       const newList = prev.filter(item => item.productId !== productId)
-      console.log(`[WishlistProvider] New wishlist items after removal:`, newList)
       return newList
     })
   }
 
   const isInWishlist = (productId: string): boolean => {
     const result = wishlistItems.some(item => item.productId === productId)
-    console.log(`[WishlistProvider] Checking if ${productId} is in wishlist:`, result, `Current items:`, wishlistItems.map(item => item.productId))
     return result
   }
 
@@ -106,7 +96,6 @@ export function WishlistProvider({ children }: WishlistProviderProps) {
   }
 
   const clearWishlist = () => {
-    console.log(`[WishlistProvider] Clearing wishlist`)
     setWishlistItems([])
   }
 
