@@ -37,44 +37,45 @@ export default function ProductCard({ product, wishlistVariant = "floating" }: P
 
   return (
     <Card className="group overflow-hidden h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <CardHeader className="p-0 -mt-7 h-[250px] relative">
+      <CardHeader className="p-0 -mt-7 h-[180px] lg:h-[250px] relative">
         {/* <Link href={`/products/${p.slug}`} className="block bg-amber-300 h-full"> */}
-          <Image
-            src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
-            alt={`${p.name} image`}
-            fill={true}
-            className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        <Image
+          src={p.image ? `/image/products/${p.image}` : "/placeholder.svg"}
+          alt={`${p.name} image`}
+          fill={true}
+          className="h-20 lg:h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <div className="absolute top-2 right-2 transform transition-transform duration-300 group-hover:scale-110">
+          <WishlistButton
+            productName={p.name}
+            productId={p.id}
+            variant={wishlistVariant}
+            className="bg-white/90 backdrop-blur-sm shadow-md border border-white/20"
+            size="sm"
+            showToast={true}
           />
-          <div className="absolute top-2 right-2 transform transition-transform duration-300 group-hover:scale-110">
-            <WishlistButton
-              productName={p.name} 
-              productId={p.id} 
-              variant={wishlistVariant}
-              className="bg-white/90 backdrop-blur-sm shadow-md border border-white/20" 
-              size="sm"
-              showToast={true}
-            />
-          </div>
-       {/* </Link> */}
+        </div>
+        {/* </Link> */}
       </CardHeader>
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-3">
+      <CardContent className="p-0 px-2 lg:p-4">
+        <div className="flex flex-col lg:flex-row items-start lg:justify-between gap-3">
           <div>
-            <CardTitle className="text-base leading-tight">
+            <CardTitle className="text-muted-foreground lg:text-black leading-tight">
               <Link href={`/products/${p.slug}`} className="hover:underline transition-colors duration-200 hover:text-emerald-600">
                 {p.name}
               </Link>
             </CardTitle>
-            <div className="mt-1 text-sm text-muted-foreground flex items-center gap-1">
+            <div className="hidden mt-1 text-sm text-muted-foreground lg:flex items-center gap-1">
               <UtensilsCrossed className="h-3.5 w-3.5" />
               <span>{p.category}</span>
             </div>
           </div>
           <div className="text-emerald-700 font-semibold">{formatCurrency(p.price, "id-ID", "IDR")}</div>
         </div>
-        <div className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.description}</div>
+        <div className="mt-2 hidden lg:block line-clamp-2 text-sm text-muted-foreground">{p.description}</div>
       </CardContent>
-      <CardFooter className="flex items-center justify-between p-4 pt-0">
+      
+      <CardFooter className="flex flex-col lg:flex-row gap-2 lg:gap-0 items-start lg:items-center justify-between pl-2 lg:p-4 pt-0">
         <Link href={`/stands/${p.stand.slug}`} className="inline-flex items-center gap-1 text-sm hover:underline transition-colors duration-200 hover:text-emerald-600">
           <Store className="h-3.5 w-3.5" />
           <span>{p.stand.name}</span>
