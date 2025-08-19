@@ -66,9 +66,7 @@ function CarouselBanner() {
       <CarouselContent>
         {SlideHero.map((image, index) => (
           <CarouselItem key={index}>
-            {/* <div className='relative w-full lg:w-min lg:h-[400px] aspect-square rounded-4xl'> */}
               <Image src={`/image/promo/${image}`} width={600} height={600} alt="hero" className='rounded mx-auto' />
-            {/* </div> */}
           </CarouselItem>
         ))}
       </CarouselContent>
