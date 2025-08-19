@@ -46,7 +46,7 @@ const products: Product[] = [
     id: "pd-2",
     name: "Bunny pudding",
     slug: "bunny-pudding",
-    price: 5000,
+    price: 4000,
     description: "pudding lembut dengan topping pudding berbentuk kelinci lucu, disiram fla manis yang creamy.",
     category: "Cemilan manis",
     image: "produk2.jpeg",
