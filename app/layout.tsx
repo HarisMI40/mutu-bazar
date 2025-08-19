@@ -5,6 +5,7 @@ import "./globals.css";
 import { WishlistProvider } from "@/lib/wishlist";
 import { Toaster } from "@/components/ui/sonner";
 import Providers from "./providers";
+import { PromoProvider } from "@/components/promo-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,9 +73,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
       <Providers>
+         <PromoProvider>
         <WishlistProvider>
           {children}
         </WishlistProvider>
+        </PromoProvider>
         <Toaster position="bottom-right" />
       </Providers>
       <GoogleAnalytics gaId="G-36K459ZSKR" />
