@@ -8,7 +8,7 @@ import ProductCard from "@/components/product-card"
 import { ChevronLeft, Users, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-type PageProps = { params:  Promise<{ slug: string }> }
+type PageProps = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function StandDetailPage({ params }: PageProps) {
-  const {slug} = await params
+  const { slug } = await params
   const stand = getStandBySlug(slug)
 
   if (!stand) {
@@ -114,6 +114,17 @@ export default async function StandDetailPage({ params }: PageProps) {
             )}
           </div>
         </div>
+
+        <section className="mt-6">
+          <h2 className="text-lg font-semibold">Promo</h2>
+          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Image src={`/image/promo/bundle1.jpg`} width={600} height={600} alt="hero" className='rounded mx-auto' />
+            <Image src={`/image/promo/bundle2.jpg`} width={600} height={600} alt="hero" className='rounded mx-auto' />
+          </div>
+          {products.length === 0 && (
+            <p className="text-sm text-muted-foreground mt-2">No products listed for this stand yet.</p>
+          )}
+        </section>
 
         <section className="mt-6">
           <h2 className="text-lg font-semibold">Products</h2>
