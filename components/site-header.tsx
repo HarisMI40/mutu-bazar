@@ -26,7 +26,7 @@ export default function SiteHeader() {
           <Image src="/bazar-logo-mobile.png" width={30} height={30} alt="logo" className="block lg:hidden" />
           <span className="tracking-tight text-white lg:text-emerald-600">Mutu Bazar</span>
         </Link>
-        <nav className="ml-2 hidden sm:flex items-center gap-1">
+        <nav className="ml-2 hidden lg:flex items-center gap-1">
           {nav.map((item) => {
             const active = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href))
             return (
@@ -57,7 +57,7 @@ export default function SiteHeader() {
           </Link>
           
           <Store className="h-4 w-4 text-white lg:text-muted-foreground" />
-          <span className="text-xs text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
+          <span className="text-xs text-white lg:text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
         </div>
       </div>
     </header>
