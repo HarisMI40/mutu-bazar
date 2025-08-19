@@ -25,7 +25,7 @@ const stands: Stand[] = [
     bannerImage: "/image/products/stand-kiya.jpg",
     students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Halimah"],
     contact : {
-      wa : "6289695203795"
+      wa : "6285771180879"
     }
   },
 ]
