@@ -21,6 +21,8 @@ import {
 
 import Autoplay from 'embla-carousel-autoplay';
 import { usePromoContext } from "./promo-context";
+import { Button } from "./ui/button";
+import Link from "next/link";
 
 export function PromoPopup() {
     const { isPopupOpen, closePopup } = usePromoContext();
@@ -33,13 +35,18 @@ export function PromoPopup() {
           <DialogTitle className="text-2xl font-bold text-center">
             🔥 Promo Spesial <span className="text-red-500">Hanya untuk 10 orang Pertama</span> ! 🔥
           </DialogTitle>
-          <DialogDescription className="text-center" aria-readonly>
+          <DialogDescription className="text-center">
+            Silahkan Chat Penjual atau datangi stand langsung untuk <span className="font-bold text-black"> claim promo !</span>
           </DialogDescription>
         </DialogHeader>
         <div className="my-4">
           <CarouselBanner />
         </div>
         <DialogFooter>
+                    <Link href="/stands/whimsy-store" className="w-full" ><Button className="w-full hover:cursor-pointer">
+            Lihat Promo
+          </Button></Link>
+
         </DialogFooter>
       </DialogContent>
     </Dialog>
