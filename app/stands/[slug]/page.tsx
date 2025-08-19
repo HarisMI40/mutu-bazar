@@ -12,7 +12,7 @@ type PageProps = { params:  Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const stand = getStandBySlug(slug)
+  const stand = await getStandBySlug(slug)
 
   if (!stand) {
     return {
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const products = getProductsByStand(stand.id)
+  const products = await getProductsByStand(stand.id)
   const productCount = products.length
 
   return {
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function StandDetailPage({ params }: PageProps) {
   const {slug} = await params
-  const stand = getStandBySlug(slug)
+  const stand = await getStandBySlug(slug)
 
   if (!stand) {
     return (
@@ -66,7 +66,7 @@ export default async function StandDetailPage({ params }: PageProps) {
     )
   }
 
-  const products = getProductsByStand(stand.id)
+  const products = await getProductsByStand(stand.id)
 
   return (
     <div className="min-h-screen">

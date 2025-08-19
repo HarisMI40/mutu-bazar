@@ -67,7 +67,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     )
   }
 
-  const siblings = getProductsByStand(product.standId).filter((p) => p.slug !== product.slug)
+  const siblings = await getProductsByStand(product.standId).then(products => 
+    products.filter((p) => p.slug !== product.slug)
+  )
 
   return (
     <div className="min-h-screen">

@@ -1,181 +1,292 @@
 import type { Product, Stand, ProductWithStand } from "./types"
 
-const stands: Stand[] = [
-  {
-    id: "st-1",
-    name: "Picnic & Co.",
-    slug: "picnic-and-co",
-    className: "12 RPL 1",
-    location: "Lapangan Volly",
-    description:
-      "Menu menu terbaik didalam bazar kami!",
-    bannerImage: "/image/products/stand-verly.jpg",
-    students: ["Verlyza", "Aditya", "Divana", "Jesika","Razy","Vhika"],
-  },
-  {
-    id: "st-2",
-    name: "Whimsy Store",
-    slug: "whimsy-store",
-    className: "12 RPL 2",
-    location: "Lapangan Volly",
-    description: "Savory favorites and refreshing drinks from 12B Social. Come support our class projects!",
-    bannerImage: "/image/products/stand-kiya.jpg",
-    students: ["Azkiya", "Anisa", "Chika","Fachri","Najla","Halimah"],
-  },
-]
+// Import database hanya di server-side
+let connectToDatabase: any
+let StandModel: any
+let ProductModel: any
 
-const products: Product[] = [
-  {
-    id: "pd-1",
-    name: "Potato balls",
-    slug: "potato-balls",
-    price: 7000,
-    description: "Renyah di luar, lembut di dalam, disajikan dengan saus keju creamy yang gurih.",
-    category: "Cemilan",
-    image: "Produk1.jpeg",
-    standId: "st-2",
-    tags: ["Gurih"],
-  },
-  {
-    id: "pd-2",
-    name: "Bunny pudding",
-    slug: "bunny-pudding",
-    price: 4000,
-    description: "pudding lembut dengan topping pudding berbentuk kelinci lucu, disiram fla manis yang creamy.",
-    category: "Cemilan manis",
-    image: "produk2.jpeg",
-    standId: "st-2",
-    tags: ["Manis","Kenyal"],
-  },
-  {
-    id: "pd-3",
-    name: "Es lumut",
-    slug: "es-lumut",
-    price: 6000,
-    description: "es lumut segar dengan tekstur jelly yang ykenyal dan rasa manis menyegarkan.",
-    category: "Minuman",
-    image: "produk3.jpg",
-    standId: "st-2",
-    tags: ["Manis","Kenyal"],
-  },
-  {
-    id: "pd-4",
-    name: "Keripik kaca",
-    slug: "keripik-kaca",
-    price: 2000,
-    description: "kripik kaca tipis, renyah, dengan bumbu pedas gurih yang nagih.",
-    category: "Cemilan",
-    image: "produk4.jpeg",
-    standId: "st-2",
-    tags: ["Pedes","Gurih"],
-  },
-
-  {
-    id: "pd-5",
-    name: "Basreng",
-    slug: "basreng",
-    price: 2000,
-    description: "kripik kaca tipis, renyah, dengan bumbu pedas gurih yang nagih.",
-    category: "Cemilan",
-    image: "produk5.jpeg",
-    standId: "st-2",
-    tags: ["Pedas","Gurih"]
-  },
-  {
-    id: "pd-6",
-    name: "Salad Jelly",
-    slug: "salad-jelly",
-    price: 5000,
-    description: "Jelly dengan variasi warna indah ditambah campuran vla dan yogurt bisa bikin mood kamu naik!",
-    category: "Cemilan",
-    image: "saladjelly.jpg",
-    standId: "st-1",
-    tags: ["Manis","Lembut"]
-  },
-  {
-    id: "pd-7",
-    name: "Picnic Sandwitch",
-    slug: "picnic-sandwitch",
-    price: 8000,
-    description: "Sandwich isian telur, selada, timun, dan saus mentai ala piknik bikin nagih!",
-    category: "Cemilan",
-    image: "picnicsandwitch.jpg",
-    standId: "st-1",
-    tags: ["Gurih"]
-  },
-  {
-    id: "pd-8",
-    name: "Mochi Bites",
-    slug: "mochi-bites",
-    price: 8000,
-    description: "Mochi mini dilengkapi dengan saus cokelat serta crumble bisa dinikmati sendiri atau bersama teman!",
-    category: "Cemilan Manis",
-    image: "mochibites.jpg",
-    standId: "st-1",
-    tags: ["Manis","Kenyal"]
-  },
-  {
-    id: "pd-9",
-    name: "Makaroni Telur",
-    slug: "makaroni-telur",
-    price: 7000,
-    description: "Makaroni telur jajanan yang wajib dibeli kalau lagi pengen yang gurih-gurih!",
-    category: "Cemilan",
-    image: "makaronitelur.jpg",
-    standId: "st-1",
-    tags: ["Gurih"]
-  },
-  {
-    id: "pd-10",
-    name: "Magic Water",
-    slug: "magic-water",
-    price: 5000,
-    description: "Warna dan bentuknya boleh terlihat seperti air putih biasa, tapi, jangan salah! Karena ini minuman ajaib yang berubah rasa kalau diminum :)",
-    category: "Minuman",
-    image: "magicwater.jpg",
-    standId: "st-1",
-    tags: ["Manis"]
-  },
-]
-
-export function getAllStands(): Stand[] {
-  return stands
+if (typeof window === 'undefined') {
+  // Server-side only imports
+  const dbModule = require("./database")
+  const modelsModule = require("./models")
+  connectToDatabase = dbModule.default
+  StandModel = modelsModule.StandModel
+  ProductModel = modelsModule.ProductModel
 }
 
-export function getStandBySlug(slug: string): Stand | undefined {
-  return stands.find((s) => s.slug === slug)
+// Cache untuk menyimpan data dalam memory
+let cachedStands: Stand[] | null = null
+let cachedProducts: Product[] | null = null
+
+// Helper function untuk mengambil stands dari database
+async function fetchStands(): Promise<Stand[]> {
+  if (cachedStands) {
+    return cachedStands
+  }
+  
+  try {
+    await connectToDatabase()
+    const standsFromDB = await StandModel.find({}).lean()
+    cachedStands = standsFromDB.map((stand: any) => ({
+      id: stand._id.toString(),
+      name: stand.name,
+      slug: stand.slug,
+      className: stand.className,
+      location: stand.location,
+      description: stand.description,
+      bannerImage: stand.bannerImage,
+      students: stand.students,
+    }))
+    return cachedStands || []
+  } catch (error) {
+    console.error('Error fetching stands:', error)
+    return []
+  }
 }
 
-export function getAllProducts(): ProductWithStand[] {
-  return products.map((p) => ({ ...p, stand: stands.find((s) => s.id === p.standId)! }))
+// Helper function untuk mengambil products dari database
+async function fetchProducts(): Promise<Product[]> {
+  if (cachedProducts) {
+    return cachedProducts
+  }
+  
+  try {
+    await connectToDatabase()
+    const productsFromDB = await ProductModel.find({}).lean()
+    cachedProducts = productsFromDB.map((product: any) => ({
+      id: product._id.toString(),
+      name: product.name,
+      slug: product.slug,
+      price: product.price,
+      description: product.description,
+      category: product.category,
+      image: product.image,
+      standId: product.standId,
+      tags: product.tags,
+    }))
+    return cachedProducts || []
+  } catch (error) {
+    console.error('Error fetching products:', error)
+    return []
+  }
 }
 
-export function getProductBySlug(slug: string): ProductWithStand | undefined {
-  const p = products.find((x) => x.slug === slug)
-  if (!p) return undefined
-  const stand = stands.find((s) => s.id === p.standId)
-  if (!stand) return undefined
-  return { ...p, stand }
+export async function getAllStands(): Promise<Stand[]> {
+  return await fetchStands()
 }
 
-export function getProductsByStand(standId: string): Product[] {
-  return products.filter((p) => p.standId === standId)
+export async function getStandBySlug(slug: string): Promise<Stand | undefined> {
+  try {
+    await connectToDatabase()
+    const stand = await StandModel.findOne({ slug }).lean()
+    if (!stand) return undefined
+    
+    return {
+      id: stand._id.toString(),
+      name: stand.name,
+      slug: stand.slug,
+      className: stand.className,
+      location: stand.location,
+      description: stand.description,
+      bannerImage: stand.bannerImage,
+      students: stand.students,
+    }
+  } catch (error) {
+    console.error('Error fetching stand by slug:', error)
+    return undefined
+  }
 }
 
-export function searchProducts(q: string): ProductWithStand[] {
+export async function getAllProducts(): Promise<ProductWithStand[]> {
+  const [products, stands] = await Promise.all([
+    fetchProducts(),
+    fetchStands()
+  ])
+  
+  return products.map((p) => {
+    const stand = stands.find((s) => s.id === p.standId)
+    return { ...p, stand: stand! }
+  }).filter(p => p.stand) // Filter out products without valid stands
+}
+
+export async function getProductBySlug(slug: string): Promise<ProductWithStand | undefined> {
+  try {
+    await connectToDatabase()
+    const product = await ProductModel.findOne({ slug }).lean()
+    if (!product) return undefined
+    
+    const stand = await StandModel.findById(product.standId).lean()
+    if (!stand) return undefined
+    
+    return {
+      id: product._id.toString(),
+      name: product.name,
+      slug: product.slug,
+      price: product.price,
+      description: product.description,
+      category: product.category,
+      image: product.image,
+      standId: product.standId,
+      tags: product.tags,
+      stand: {
+        id: stand._id.toString(),
+        name: stand.name,
+        slug: stand.slug,
+        className: stand.className,
+        location: stand.location,
+        description: stand.description,
+        bannerImage: stand.bannerImage,
+        students: stand.students,
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching product by slug:', error)
+    return undefined
+  }
+}
+
+export async function getProductsByStand(standId: string): Promise<Product[]> {
+  try {
+    await connectToDatabase()
+    const products = await ProductModel.find({ standId }).lean()
+    
+    return products.map((product: any) => ({
+      id: product._id.toString(),
+      name: product.name,
+      slug: product.slug,
+      price: product.price,
+      description: product.description,
+      category: product.category,
+      image: product.image,
+      standId: product.standId,
+      tags: product.tags,
+    }))
+  } catch (error) {
+    console.error('Error fetching products by stand:', error)
+    return []
+  }
+}
+
+export async function searchProducts(q: string): Promise<ProductWithStand[]> {
   const term = q.trim().toLowerCase()
-  if (!term) return getAllProducts()
-  return getAllProducts().filter((p) => {
-    return (
-      p.name.toLowerCase().includes(term) ||
-      p.description.toLowerCase().includes(term) ||
-      p.category.toLowerCase().includes(term) ||
-      (p.tags ?? []).some((t) => t.toLowerCase().includes(term)) ||
-      p.stand.name.toLowerCase().includes(term)
+  if (!term) return await getAllProducts()
+  
+  try {
+    await connectToDatabase()
+    
+    // Pencarian menggunakan text index dan regex
+    const products = await ProductModel.find({
+      $or: [
+        { $text: { $search: term } },
+        { name: { $regex: term, $options: 'i' } },
+        { description: { $regex: term, $options: 'i' } },
+        { category: { $regex: term, $options: 'i' } },
+        { tags: { $in: [new RegExp(term, 'i')] } }
+      ]
+    }).lean()
+    
+    // Ambil stands yang relevan
+    const standIds = [...new Set(products.map((p: any) => p.standId))]
+    const stands = await StandModel.find({ _id: { $in: standIds } }).lean()
+    
+    // Juga cari berdasarkan nama stand
+    const standsByName = await StandModel.find({
+      name: { $regex: term, $options: 'i' }
+    }).lean()
+    
+    // Tambahkan products dari stands yang ditemukan berdasarkan nama
+    const additionalProducts = await ProductModel.find({
+      standId: { $in: standsByName.map((s: any) => s._id.toString()) }
+    }).lean()
+    
+    // Gabungkan dan hapus duplikat
+    const allProducts = [...products, ...additionalProducts]
+    const uniqueProducts = allProducts.filter((product: any, index: number, self: any[]) => 
+      index === self.findIndex((p: any) => p._id.toString() === product._id.toString())
     )
-  })
+    
+    // Gabungkan semua stands
+    const allStands = [...stands, ...standsByName]
+    const uniqueStands = allStands.filter((stand: any, index: number, self: any[]) => 
+      index === self.findIndex((s: any) => s._id.toString() === stand._id.toString())
+    )
+    
+    return uniqueProducts.map((product: any) => {
+      const stand = uniqueStands.find((s: any) => s._id.toString() === product.standId)
+      if (!stand) return null
+      
+      return {
+        id: product._id.toString(),
+        name: product.name,
+        slug: product.slug,
+        price: product.price,
+        description: product.description,
+        category: product.category,
+        image: product.image,
+        standId: product.standId,
+        tags: product.tags,
+        stand: {
+          id: stand._id.toString(),
+          name: stand.name,
+          slug: stand.slug,
+          className: stand.className,
+          location: stand.location,
+          description: stand.description,
+          bannerImage: stand.bannerImage,
+          students: stand.students,
+        }
+      }
+    }).filter(Boolean) as ProductWithStand[]
+    
+  } catch (error) {
+    console.error('Error searching products:', error)
+    return await getAllProducts()
+  }
 }
 
-export function getProductsByIds(productIds: string[]): ProductWithStand[] {
-  return getAllProducts().filter(product => productIds.includes(product.id))
+export async function getProductsByIds(productIds: string[]): Promise<ProductWithStand[]> {
+  try {
+    await connectToDatabase()
+    const products = await ProductModel.find({ _id: { $in: productIds } }).lean()
+    
+    const standIds = [...new Set(products.map((p: any) => p.standId))]
+    const stands = await StandModel.find({ _id: { $in: standIds } }).lean()
+    
+    return products.map((product: any) => {
+      const stand = stands.find((s: any) => s._id.toString() === product.standId)
+      if (!stand) return null
+      
+      return {
+        id: product._id.toString(),
+        name: product.name,
+        slug: product.slug,
+        price: product.price,
+        description: product.description,
+        category: product.category,
+        image: product.image,
+        standId: product.standId,
+        tags: product.tags,
+        stand: {
+          id: stand._id.toString(),
+          name: stand.name,
+          slug: stand.slug,
+          className: stand.className,
+          location: stand.location,
+          description: stand.description,
+          bannerImage: stand.bannerImage,
+          students: stand.students,
+        }
+      }
+    }).filter(Boolean) as ProductWithStand[]
+    
+  } catch (error) {
+    console.error('Error fetching products by ids:', error)
+    return []
+  }
+}
+
+// Function untuk clear cache (berguna untuk development)
+export function clearCache() {
+  cachedStands = null
+  cachedProducts = null
 }

@@ -17,8 +17,20 @@ export const metadata: Metadata = {
   },
 }
 
-export default function StandsIndexPage() {
-  const stands = getAllStands()
+export default async function StandsIndexPage() {
+  const stands = await getAllStands()
+  
+  // Hitung product count untuk setiap stand
+  const standsWithProductCount = await Promise.all(
+    stands.map(async (stand) => {
+      const products = await getProductsByStand(stand.id)
+      return {
+        stand,
+        productCount: products.length
+      }
+    })
+  )
+  
   return (
     <div className="min-h-screen relative">
       <Header>
@@ -37,8 +49,8 @@ export default function StandsIndexPage() {
           </div>
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {stands.map((s) => (
-            <StandCard key={s.id} stand={s} productCount={getProductsByStand(s.id).length} />
+          {standsWithProductCount.map(({ stand, productCount }) => (
+            <StandCard key={stand.id} stand={stand} productCount={productCount} />
           ))}
         </div>
       </MainSection>

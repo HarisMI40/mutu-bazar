@@ -1,11 +1,11 @@
 import { MetadataRoute } from 'next'
 import { getAllProducts, getAllStands } from '@/lib/data'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://bazar.smkmutucikampek.sch.id'
   
-  const products = getAllProducts()
-  const stands = getAllStands()
+  const products = await getAllProducts()
+  const stands = await getAllStands()
 
   const productUrls = products.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
