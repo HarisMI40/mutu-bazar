@@ -7,6 +7,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import Autoplay from 'embla-carousel-autoplay';
+import { usePromoContext } from '@/components/promo-context';
 
 const Hero = () => {
   return (
@@ -19,13 +20,15 @@ const Hero = () => {
 
 function CarouselBanner() {
   const SlideHero = ["hero-1.png", "hero-2.jpg", "hero-3.jpg"];
+  const {isPlaySlideHero} = usePromoContext();
   return (
 
     <Carousel className="w-full max-w-6xl"
       opts={{
         align: "start",
         loop: true,
-        duration: 70
+        duration: 70,
+        active:isPlaySlideHero
       }}
       plugins={[
         Autoplay({

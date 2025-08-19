@@ -11,6 +11,7 @@ import Hero from "./_component/hero"
 import Navigation from "./_component/navigation"
 import Header from "./_component/header"
 import MainSection from "./_component/mainSection"
+import { PromoPopup } from "@/components/promo-popup"
 
 export default function HomePage() {
   const [q, setQ] = useState("")
@@ -90,6 +91,7 @@ export default function HomePage() {
       <div className="flex justify-center items-center shadow-2xl fixed z-50 bottom-0 bg-white w-full py-2 lg:hidden" style={{ boxShadow: "1px 0px 20px 0px rgba(0,0,0,0.30)", WebkitBoxShadow: "1px 0px 20px 0px rgba(0,0,0,0.30)", MozBoxShadow: "1px 0px 20px 0px rgba(0,0,0,0.30)" }}>
         <Navigation className="text-muted-foreground mx-auto lg:hidden my-0 mb-2" />
       </div>
+      <PromoPopup />
     </div>
   )
 }
