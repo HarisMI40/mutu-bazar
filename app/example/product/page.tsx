@@ -1,8 +1,12 @@
 import prisma from "@/lib/prisma";
 import FormProduct from "./components/formProduct";
 
+interface initialState {
+  message : string
+}
+
 export default function NewPost() {
-  async function createProduct(initialState: any, formData: FormData) {
+  async function createProduct(initialState: initialState, formData: FormData) {
     "use server";
 
     const name = formData.get("name") as string;
@@ -29,7 +33,9 @@ export default function NewPost() {
       },
     });
 
-    return "SUCCEESSS";
+    return {
+      message : "Success"
+    };
 
     // revalidatePath("/example/post");
     // redirect("/example/post");

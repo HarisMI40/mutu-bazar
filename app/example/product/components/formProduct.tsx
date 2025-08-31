@@ -2,9 +2,12 @@
 import React, { useActionState } from 'react'
 import Form from "next/form";
 
+interface initialState {
+  message : string
+}
 
 interface props {
-  createProduct: any
+  createProduct: (initialState: initialState, formData: FormData) => Promise<{ message: string; }>
 }
 
 const FormPost = ({ createProduct }: props) => {
@@ -18,6 +21,11 @@ const FormPost = ({ createProduct }: props) => {
 
   return (
     <Form action={formAction} className="space-y-6">
+
+      {state?.message && (
+        <div className='bg-blue-400'>{state.message}</div>
+      )}
+      
       <div>
         <label htmlFor="title" className="block text-lg mb-2">
           Name
