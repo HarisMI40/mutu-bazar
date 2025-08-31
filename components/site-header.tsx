@@ -7,19 +7,25 @@ import { usePathname } from "next/navigation"
 import { useWishlist } from "@/lib/wishlist"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { signOut, useSession } from "next-auth/react"
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu"
 
 export default function SiteHeader() {
+  const { data: session, status } = useSession()
+
   const pathname = usePathname()
   const { getWishlistCount, isLoaded } = useWishlist()
   const wishlistCount = getWishlistCount()
-  
+
+
   const nav = [
     { href: "/", label: "Products" },
     { href: "/stands", label: "Stands" },
   ]
 
   return (
-     <header className="relative z-50 bg-emerald-600 lg:bg-transparent">
+    <header className="relative z-50 bg-emerald-600 lg:bg-transparent">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Image src="/bazar-logo.png" width={30} height={30} alt="logo" className="hidden lg:block" />
@@ -56,8 +62,34 @@ export default function SiteHeader() {
             </Button>
           </Link>
           
-          <Store className="h-4 w-4 text-white lg:text-muted-foreground" />
-          <span className="text-xs text-white lg:text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
+          <div className="flex gap-2 mr-6">
+            <Store className="h-4 w-4 text-white lg:text-muted-foreground" />
+            <span className="text-xs text-white lg:text-muted-foreground hidden sm:inline">Support By <Link href="https://github.com/RPL-DEV-GEN-9" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">RPL Gen Dev 9</Link></span>
+          </div>
+
+          {status == "authenticated" ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Avatar>
+                  <AvatarImage src={session.user?.image || ""} />
+                  <AvatarFallback>{session.user?.name}</AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent>
+                <DropdownMenuLabel>{session.user?.name}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => signOut()} className="text-red-500 font-bold hover:bg-red-400 hover:cursor-pointer hover:text-white h-full w-full"><div>Logout</div></DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )
+        
+          :(
+            <Link href={"/login"}>
+              <Button variant={"blue"} size={"sm"}>Login</Button>
+            </Link>
+          )}
+
         </div>
       </div>
     </header>
