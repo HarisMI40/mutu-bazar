@@ -162,10 +162,10 @@ export async function searchStands(query: string): Promise<stand[]> {
     const stands = await prisma.stand.findMany({
       where: {
         OR: [
-          { name: { contains: query, mode: 'insensitive' } },
-          { description: { contains: query, mode: 'insensitive' } },
-          { className: { contains: query, mode: 'insensitive' } },
-          { location: { contains: query, mode: 'insensitive' } },
+          { name: { contains: query } },
+          { description: { contains: query } },
+          { className: { contains: query } },
+          { location: { contains: query } },
         ],
       },
       include: {
@@ -402,10 +402,10 @@ export async function searchProducts(query: string): Promise<product[]> {
     const products = await prisma.product.findMany({
       where: {
         OR: [
-          { name: { contains: query, mode: 'insensitive' } },
-          { description: { contains: query, mode: 'insensitive' } },
-          { category: { contains: query, mode: 'insensitive' } },
-          { tags: { contains: query, mode: 'insensitive' } },
+          { name: { contains: query } },
+          { description: { contains: query } },
+          { category: { contains: query } },
+          { tags: { contains: query } },
         ],
       },
       include: {
