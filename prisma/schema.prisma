@@ -41,7 +41,7 @@ model user {
 model stand {
   id            String   @id @default(cuid())
   name          String
-  slug          String
+  slug          String   @unique
   className     String
   location      String?
   description   String
@@ -57,12 +57,13 @@ model stand {
   updatedAt DateTime @updatedAt
 
   @@index([ownerId])
+  @@index([slug])
 }
 
 model product {
   id              String   @id @default(cuid())
   name            String
-  slug            String
+  slug            String   @unique
   price           Int 
   description     String
   category        String
@@ -70,6 +71,14 @@ model product {
   standId         String
   stand           stand @relation(fields: [standId], references: [id], onDelete: Cascade)
   tags            String
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([standId])
+  @@index([category])
+  @@index([slug])
+  @@index([price])
 }
 
 model account {
