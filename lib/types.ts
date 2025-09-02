@@ -7,11 +7,11 @@ export type Stand = {
   name: string
   slug: string
   className: string
-  location?: string
+  location?: string | null
   description: string
   bannerImage: string
-  students?: string[]
-  contact? : contact
+  students?: string | null
+  contact?: string | null
 }
 
 export type Product = {
