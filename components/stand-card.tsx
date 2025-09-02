@@ -23,12 +23,25 @@ export default function StandCard({ stand, productCount = 0 }: Props) {
     location: "Main Hall",
   }
 
+  const getValidImageUrl = (imageUrl: string) => {
+    if (!imageUrl) return "/bazar-logo.png"
+    
+    try {
+      if (imageUrl.startsWith('/') || imageUrl.startsWith('http') || imageUrl.startsWith('https')) {
+        return imageUrl
+      }
+      return "/bazar-logo.png"
+    } catch {
+      return "/bazar-logo.png"
+    }
+  }
+
   return (
     <Card className="overflow-hidden h-full group transition-shadow hover:shadow-lg">
       <CardHeader className="p-0 -mt-7 h-[140px] lg:h-[250px] relative">
         <Link href={`/stands/${s.slug}`} className="block">
           <Image
-            src={s.bannerImage || "/placeholder.svg"}
+            src={getValidImageUrl(s.bannerImage)}
             alt={`${s.name} banner`}
             fill={true}
             className="h-20 lg:h-40 w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"

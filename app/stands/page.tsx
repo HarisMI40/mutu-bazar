@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import StandCard from "@/components/stand-card"
-import { getAllStands, getProductsByStand } from "@/lib/data"
+import { countProductsByStand, getAllStands} from "@/lib/database"
 import Navigation from "../_component/navigation"
 import Header from "../_component/header"
 import MainSection from "../_component/mainSection"
@@ -16,8 +16,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function StandsIndexPage() {
-  const stands = getAllStands()
+export default async function StandsIndexPage() {
+  const stands = await getAllStands();
+  const productCounts = await Promise.all(
+    stands.map((s) => countProductsByStand(s.id))
+  )
   return (
     <div className="min-h-screen relative">
       <Header>
@@ -33,8 +36,8 @@ export default function StandsIndexPage() {
           </div>
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {stands.map((s) => (
-            <StandCard key={s.id} stand={s} productCount={getProductsByStand(s.id).length} />
+          {stands.map((s, idx) => (
+            <StandCard key={s.id} stand={s} productCount={productCounts[idx]} />
           ))}
         </div>
       </MainSection>
