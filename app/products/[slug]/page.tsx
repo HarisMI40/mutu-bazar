@@ -2,7 +2,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
-import { getProductBySlug, getProductsByStand } from "@/lib/data"
+import { getProductBySlug, getProductsByStandId } from "@/lib/database"
+import { adaptProductWithStand } from "@/lib/adapters"
 import { formatCurrency } from "@/lib/format"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -17,14 +18,16 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const product = await getProductBySlug(slug)
+  const dbProduct = await getProductBySlug(slug)
 
-  if (!product) {
+  if (!dbProduct) {
     return {
       title: "Product Not Found",
       description: "The requested product could not be found.",
     }
   }
+
+  const product = adaptProductWithStand(dbProduct as any)
 
   return {
     title: `${product.name} - ${product.stand.name}`,
@@ -47,9 +50,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const {slug} = await params;
-  const product = await getProductBySlug(slug)
+  const dbProduct = await getProductBySlug(slug)
 
-  if (!product) {
+  if (!dbProduct) {
     return (
       <div className="min-h-screen">
         <SiteHeader />
@@ -68,7 +71,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     )
   }
 
-  const siblings = getProductsByStand(product.standId).filter((p) => p.slug !== product.slug)
+  const product = adaptProductWithStand(dbProduct as any)
+  const dbSiblings = (await getProductsByStandId(product.standId)).filter((p) => p.slug !== product.slug)
+  const siblings = dbSiblings.map(p => adaptProductWithStand(p as any))
 
   return (
     <div className="min-h-screen">
@@ -115,7 +120,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   <div className="text-muted-foreground">{product.stand.className}</div>
                 </div>
               </div>
-              <Link href={`https://wa.me/${product?.stand?.contact?.wa}?text=Haloo ka, aku mau ${product.name} nya`} target="_blank">
+              <Link href={`https://wa.me/${product?.stand?.contact}?text=Haloo ka, aku mau ${product.name} nya`} target="_blank">
                 <Button className="bg-emerald-600 hover:bg-emerald-600/85 hover:cursor-pointer active:bg-emerald-400"> <WhatsappMonochromeIcon /> Chat Penjual</Button>
               </Link>
 
@@ -133,10 +138,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               {siblings.map((p) => (
                 <ProductCard
                   key={p.id}
-                  product={{
-                    ...p,
-                    stand: product.stand,
-                  }}
+                  product={p}
                 />
               ))}
             </div>
