@@ -70,16 +70,6 @@ npm run build
 npm start
 ```
 
-
-
-## Data Model (High-Level)
-- User (id, name, email, role)
-- Event (id, title, schedule, venue, status)
-- Vendor (id, userId, status)
-- Product (id, vendorId, eventId, price, stock)
-- (Optional) Order / Reservation
-(Adjust to match actual schema)
-
 ## Deployment
 You can deploy on:
 - Vercel (recommended for Next.js)
