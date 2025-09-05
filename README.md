@@ -3,17 +3,12 @@
 A Next.js (App Router) application for managing and promoting events plus a bazar/marketplace module where vendors can register, list products, and visitors can browse and purchase (or reserve) items associated with events.
 
 ## Key Features
-- Event listing, categorization, and detail pages (TODO: refine)
-- Vendor / tenant management (registration, approval workflow) (TODO)
-- Product catalog tied to events (TODO)
+- Event listing, categorization, and detail pages
+- Product catalog tied to events
 - Authentication with Google OAuth
-- Secure session handling (NextAuth or custom, TODO: confirm)
 - MySQL database via Prisma
-- Prisma Accelerate extension ready (performance optimization)
 - Scalable PrismaClient singleton pattern to avoid hot-reload instantiation issues
-- Environment-based configuration (development vs production)
-- Responsive UI (TODO: mention design system / CSS framework if any)
-- Internationalization or localization readiness (TODO if applicable)
+- Responsive UI (tailwind css)
 
 ## Tech Stack
 - Next.js (App Router)
@@ -21,8 +16,8 @@ A Next.js (App Router) application for managing and promoting events plus a baza
 - Prisma ORM
 - MySQL
 - (Optional) Prisma Accelerate
-- (TODO) UI Library (e.g. Tailwind CSS / Chakra UI)
-- (TODO) Authentication library (e.g. NextAuth.js)
+- UI Library : Tailwind CSS, Shadcn UI
+- Authentication library : NextAuth.js
 
 ## Project Structure (excerpt)
 ```
@@ -75,15 +70,7 @@ npm run build
 npm start
 ```
 
-## Scripts (add or adjust as needed)
-- dev: Next.js dev server
-- build: Production build
-- start: Start compiled app
-- lint: Lint codebase (TODO if configured)
-- prisma:generate (optional shortcut)
 
-## Authentication Flow (TODO)
-Explain how users log in, role distinctions (admin, vendor, visitor), and protections.
 
 ## Data Model (High-Level)
 - User (id, name, email, role)
@@ -110,7 +97,7 @@ Ensure:
 - Missing migrations: run `npx prisma migrate dev`
 - Google OAuth redirect mismatch: set Authorized redirect URIs in Google Cloud Console
 
-## Roadmap (TODO)
+## Roadmap
 - Vendor analytics dashboard
 - Payment gateway integration
 - Order lifecycle management
@@ -129,5 +116,3 @@ MIT
 ## Contact
 harismaulanaikhsan44@gmail.com
 
----
-Replace TODO sections with project-specific details.
