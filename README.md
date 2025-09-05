@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mutu Bazar (Event & Marketplace Platform)
 
-## Getting Started
+A Next.js (App Router) application for managing and promoting events plus a bazar/marketplace module where vendors can register, list products, and visitors can browse and purchase (or reserve) items associated with events.
 
-First, run the development server:
+## Key Features
+- Event listing, categorization, and detail pages
+- Product catalog tied to events
+- Authentication with Google OAuth
+- MySQL database via Prisma
+- Scalable PrismaClient singleton pattern to avoid hot-reload instantiation issues
+- Responsive UI (tailwind css)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+- Next.js (App Router)
+- TypeScript
+- Prisma ORM
+- MySQL
+- (Optional) Prisma Accelerate
+- UI Library : Tailwind CSS, Shadcn UI
+- Authentication library : NextAuth.js
+
+## Project Structure (excerpt)
+```
+/app
+  /(routes)
+/lib
+  prisma.ts        // Prisma client (with Accelerate extension)
+/app/generated/prisma
+  schema outputs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
+Create `.env`:
+```
+DATABASE_URL="mysql://USER:PASS@HOST:3306/project_bazar"
+GOOGLE_CLIENT_ID="your_google_client_id"
+GOOGLE_CLIENT_SECRET="your_google_client_secret"
+# NODE_ENV is automatically set by build systems; only add if needed:
+# NODE_ENV=production
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database & Prisma
+Generate client:
+```
+npx prisma generate
+```
+Run migrations (after editing schema):
+```
+npx prisma migrate dev --name init
+```
+Production migration:
+```
+npx prisma migrate deploy
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
+Install:
+```
+npm install
+```
+Run:
+```
+npm run dev
+```
+Visit: http://localhost:3000
 
-## Learn More
+## Production Build
+```
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
+You can deploy on:
+- Vercel (recommended for Next.js)
+- Docker + Any VPS
+- (Optional) Platform with Prisma Accelerate
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ensure:
+- Proper DATABASE_URL
+- Set production secrets
+- Run `prisma migrate deploy` before starting
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Common Issues
+- Multiple Prisma clients: solved by singleton pattern in `lib/prisma.ts`
+- NODE_ENV confusion: Next sets it automatically on build
+- Missing migrations: run `npx prisma migrate dev`
+- Google OAuth redirect mismatch: set Authorized redirect URIs in Google Cloud Console
 
-## Deploy on Vercel
+## Roadmap
+- Vendor analytics dashboard
+- Payment gateway integration
+- Order lifecycle management
+- Image optimization/storage (e.g. S3)
+- Role-based access control refinement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
+1. Fork
+2. Create feature branch
+3. Commit descriptive messages
+4. Open PR
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
+
+## Contact
+harismaulanaikhsan44@gmail.com
+
