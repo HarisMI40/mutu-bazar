@@ -6,7 +6,7 @@ import React from 'react'
 
 const LoginGoogle = () => {
   return (
-    <Button variant="outline" className="w-full" onClick={() => signIn("google", { callbackUrl: "/" })}>
+    <Button variant="outline" className="w-full" onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
       Login with Google
     </Button>
   )

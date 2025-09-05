@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Metadata } from "next"
 import SiteHeader from "@/components/site-header"
-import { getStandBySlug, getProductsByStand } from "@/lib/data"
+import { getStandBySlug, getProductsByStandId, countProductsByStand } from "@/lib/database"
 import { Badge } from "@/components/ui/badge"
 import ProductCard from "@/components/product-card"
 import { ChevronLeft, Users, MapPin } from "lucide-react"
@@ -12,7 +12,7 @@ type PageProps = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const stand = getStandBySlug(slug)
+  const stand = await getStandBySlug(slug)
 
   if (!stand) {
     return {
@@ -21,8 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const products = getProductsByStand(stand.id)
-  const productCount = products.length
+  const productCount = await countProductsByStand(stand.id)
 
   return {
     title: `${stand.name} - ${stand.className}`,
@@ -45,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function StandDetailPage({ params }: PageProps) {
   const { slug } = await params
-  const stand = getStandBySlug(slug)
+  const stand = await getStandBySlug(slug)
 
   if (!stand) {
     return (
@@ -66,7 +65,7 @@ export default async function StandDetailPage({ params }: PageProps) {
     )
   }
 
-  const products = getProductsByStand(stand.id)
+  const products = await getProductsByStandId(stand.id)
 
   return (
     <div className="min-h-screen">
@@ -104,9 +103,11 @@ export default async function StandDetailPage({ params }: PageProps) {
               <div className="mt-3">
                 <span className="text-xs text-muted-foreground">Students:</span>
                 <div className="mt-1 flex flex-wrap gap-1">
-                  {stand.students.map((name) => (
-                    <Badge key={name} variant="outline">
-                      {name}
+                 {stand.students
+                  .split(",")
+                  .map((student) => (
+                    <Badge key={student.trim()} variant="outline">
+                      {student.trim()}
                     </Badge>
                   ))}
                 </div>
@@ -135,6 +136,7 @@ export default async function StandDetailPage({ params }: PageProps) {
                 product={{
                   ...p,
                   stand,
+                  tags: Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",").map(tag => tag.trim()).filter(Boolean) : []),
                 }}
               />
             ))}

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Store, Heart } from "lucide-react"
+import { Store, Heart, LayoutDashboard } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { usePathname } from "next/navigation"
 import { useWishlist } from "@/lib/wishlist"
@@ -78,6 +78,13 @@ export default function SiteHeader() {
 
               <DropdownMenuContent>
                 <DropdownMenuLabel>{session.user?.name}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard" className="flex items-center">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    Dashboard
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => signOut()} className="text-red-500 font-bold hover:bg-red-400 hover:cursor-pointer hover:text-white h-full w-full"><div>Logout</div></DropdownMenuItem>
               </DropdownMenuContent>
