@@ -124,10 +124,10 @@ Ensure:
 4. Open PR
 
 ## License
-(TODO: Add license, e.g. MIT)
+MIT
 
 ## Contact
-(TODO: Add maintainer email / link)
+harismaulanaikhsan44@gmail.com
 
 ---
 Replace TODO sections with project-specific details.
