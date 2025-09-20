@@ -1,67 +1,97 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { useRouter } from "next/navigation"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useRouter } from "next/navigation";
 
 interface CreateStandFormProps {
-  onSuccess?: () => void
+  onSuccess?: () => void;
 }
 
 export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
-  const router = useRouter()
-  
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [bannerImageFile, setBannerImageFile] = useState<File | null>(null);
+  const [bannerPreview, setBannerPreview] = useState<string>("");
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
     name: "",
     className: "",
     location: "",
     description: "",
-    bannerImage: "",
     students: "",
-    contact: ""
-  })
+    contact: "",
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError("")
+    e.preventDefault();
+    setLoading(true);
+    setError("");
 
     try {
+      const formDataToSend = new FormData();
+      formDataToSend.append("name", formData.name);
+      formDataToSend.append("className", formData.className);
+      formDataToSend.append("location", formData.location);
+      formDataToSend.append("description", formData.description);
+      formDataToSend.append("students", formData.students);
+      formDataToSend.append("contact", formData.contact);
+
+      if (bannerImageFile) {
+        formDataToSend.append("bannerImage", bannerImageFile);
+      }
+
       const response = await fetch("/api/stand", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      })
+        body: formDataToSend,
+      });
 
-      const data = await response.json()
+      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to create stand")
+        throw new Error(data.error || "Failed to create stand");
       }
 
       // Success
-      onSuccess?.()
-      router.refresh()
+      onSuccess?.();
+      router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred")
+      setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
-    }))
-  }
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleBannerImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setBannerImageFile(file);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setBannerPreview(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <Card className="w-full max-w-2xl mx-auto">
@@ -78,7 +108,7 @@ export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
               {error}
             </div>
           )}
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nama Stand *</Label>
@@ -91,7 +121,7 @@ export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
                 required
               />
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="className">Nama Kelas *</Label>
               <Input
@@ -130,15 +160,27 @@ export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="bannerImage">URL Gambar Banner *</Label>
+            <Label htmlFor="bannerImage">Gambar Banner *</Label>
             <Input
               id="bannerImage"
-              name="bannerImage"
-              value={formData.bannerImage}
-              onChange={handleChange}
-              placeholder="https://example.com/image.jpg"
+              type="file"
+              accept="image/*"
+              onChange={handleBannerImageChange}
+              className="cursor-pointer"
               required
             />
+            {bannerPreview && (
+              <div className="mt-2">
+                <img
+                  src={bannerPreview}
+                  alt="Banner Preview"
+                  className="w-full h-32 object-cover rounded-md border"
+                />
+              </div>
+            )}
+            <p className="text-sm text-gray-500">
+              Upload gambar banner untuk stand Anda (maksimal 5MB)
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -152,7 +194,7 @@ export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
                 placeholder="Nama-nama siswa (opsional)"
               />
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="contact">Kontak</Label>
               <Input
@@ -171,5 +213,5 @@ export default function CreateStandForm({ onSuccess }: CreateStandFormProps) {
         </form>
       </CardContent>
     </Card>
-  )
+  );
 }

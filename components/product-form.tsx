@@ -1,115 +1,151 @@
-"use client"
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Save, X, Upload, Package } from "lucide-react"
-import { toast } from "sonner"
+"use client";
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Save, X, Upload, Package } from "lucide-react";
+import { toast } from "sonner";
 
 interface Product {
-  id?: string
-  name: string
-  price: number
-  description: string
-  category: string
-  image: string
-  tags: string
+  id?: string;
+  name: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  tags: string;
 }
 
 interface ProductFormProps {
-  product?: Product
-  onSuccess: () => void
-  onCancel: () => void
-  mode: "create" | "edit"
+  product?: Product;
+  onSuccess: () => void;
+  onCancel: () => void;
+  mode: "create" | "edit";
 }
 
 const categories = [
   "Makanan",
-  "Minuman", 
+  "Minuman",
   "Snack",
   "Dessert",
   "Healthy",
   "Traditional",
   "Modern",
-  "Lainnya"
-]
+  "Lainnya",
+];
 
-export default function ProductForm({ product, onSuccess, onCancel, mode }: ProductFormProps) {
+export default function ProductForm({
+  product,
+  onSuccess,
+  onCancel,
+  mode,
+}: ProductFormProps) {
   const [formData, setFormData] = useState<Product>({
     name: "",
     price: 0,
     description: "",
     category: "",
     image: "",
-    tags: ""
-  })
-  const [loading, setLoading] = useState(false)
-  const [imagePreview, setImagePreview] = useState<string>("")
+    tags: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string>("");
 
   useEffect(() => {
     if (product && mode === "edit") {
-      setFormData(product)
-      setImagePreview(product.image)
+      setFormData(product);
+      setImagePreview(product.image);
     }
-  }, [product, mode])
+  }, [product, mode]);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+    e.preventDefault();
+    setLoading(true);
 
     try {
       // Validate required fields
-      if (!formData.name || !formData.price || !formData.description || !formData.category || !formData.image) {
-        toast.error("Semua field harus diisi!")
-        return
+      if (
+        !formData.name ||
+        !formData.price ||
+        !formData.description ||
+        !formData.category
+      ) {
+        toast.error("Semua field harus diisi!");
+        return;
       }
 
       if (formData.price <= 0) {
-        toast.error("Harga harus lebih dari 0!")
-        return
+        toast.error("Harga harus lebih dari 0!");
+        return;
       }
 
-      const url = mode === "create" ? "/api/products" : `/api/products/${product?.id}`
-      const method = mode === "create" ? "POST" : "PUT"
+      const formDataToSend = new FormData();
+      formDataToSend.append("name", formData.name);
+      formDataToSend.append("price", formData.price.toString());
+      formDataToSend.append("description", formData.description);
+      formDataToSend.append("category", formData.category);
+      formDataToSend.append("tags", formData.tags);
+
+      if (imageFile) {
+        formDataToSend.append("image", imageFile);
+      }
+
+      const url =
+        mode === "create" ? "/api/products" : `/api/products/${product?.id}`;
+      const method = mode === "create" ? "POST" : "PUT";
 
       const response = await fetch(url, {
         method,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
+        body: formDataToSend,
+      });
 
-      const data = await response.json()
+      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Terjadi kesalahan")
+        throw new Error(data.error || "Terjadi kesalahan");
       }
 
-      toast.success(mode === "create" ? "Produk berhasil dibuat!" : "Produk berhasil diupdate!")
-      onSuccess()
+      toast.success(
+        mode === "create"
+          ? "Produk berhasil dibuat!"
+          : "Produk berhasil diupdate!"
+      );
+      onSuccess();
     } catch (error) {
-      console.error("Error submitting product:", error)
-      toast.error(error instanceof Error ? error.message : "Terjadi kesalahan")
+      console.error("Error submitting product:", error);
+      toast.error(error instanceof Error ? error.message : "Terjadi kesalahan");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value
-    setFormData(prev => ({ ...prev, image: value }))
-    setImagePreview(value)
-  }
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setImagePreview(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
       minimumFractionDigits: 0,
-    }).format(value)
-  }
+    }).format(value);
+  };
 
   return (
     <Card className="w-full max-w-2xl mx-auto">
@@ -119,8 +155,8 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
           {mode === "create" ? "Tambah Produk Baru" : "Edit Produk"}
         </CardTitle>
         <CardDescription>
-          {mode === "create" 
-            ? "Isi form berikut untuk menambahkan produk baru ke stand Anda" 
+          {mode === "create"
+            ? "Isi form berikut untuk menambahkan produk baru ke stand Anda"
             : "Update informasi produk Anda"}
         </CardDescription>
       </CardHeader>
@@ -133,7 +169,9 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
               id="name"
               type="text"
               value={formData.name}
-              onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, name: e.target.value }))
+              }
               placeholder="Contoh: Nasi Gudeg Spesial"
               required
             />
@@ -150,7 +188,12 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
                 id="price"
                 type="number"
                 value={formData.price || ""}
-                onChange={(e) => setFormData(prev => ({ ...prev, price: parseInt(e.target.value) || 0 }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    price: parseInt(e.target.value) || 0,
+                  }))
+                }
                 placeholder="15000"
                 className="pl-10"
                 min="1"
@@ -170,7 +213,9 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
             <select
               id="category"
               value={formData.category}
-              onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, category: e.target.value }))
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
               required
             >
@@ -189,30 +234,32 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
             <textarea
               id="description"
               value={formData.description}
-              onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
               placeholder="Deskripsikan produk Anda secara detail..."
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 min-h-[100px] resize-y"
               required
             />
           </div>
 
-          {/* Image URL */}
+          {/* Image Upload */}
           <div className="space-y-2">
-            <Label htmlFor="image">URL Gambar *</Label>
+            <Label htmlFor="image">Gambar Produk *</Label>
             <div className="flex gap-2">
               <div className="flex-1">
                 <Input
                   id="image"
-                  type="url"
-                  value={formData.image}
+                  type="file"
+                  accept="image/*"
                   onChange={handleImageChange}
-                  placeholder="https://example.com/image.jpg"
-                  required
+                  className="cursor-pointer"
+                  required={mode === "create"}
                 />
               </div>
-              <Button type="button" variant="outline" size="sm">
-                <Upload className="h-4 w-4" />
-              </Button>
             </div>
             {imagePreview && (
               <div className="mt-2">
@@ -220,13 +267,12 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
                   src={imagePreview}
                   alt="Preview"
                   className="w-32 h-32 object-cover rounded-md border"
-                  onError={() => {
-                    setImagePreview("")
-                    toast.error("URL gambar tidak valid")
-                  }}
                 />
               </div>
             )}
+            <p className="text-sm text-gray-500">
+              Upload gambar produk (maksimal 5MB)
+            </p>
           </div>
 
           {/* Tags */}
@@ -236,7 +282,9 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
               id="tags"
               type="text"
               value={formData.tags}
-              onChange={(e) => setFormData(prev => ({ ...prev, tags: e.target.value }))}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, tags: e.target.value }))
+              }
               placeholder="pedas, vegetarian, halal (pisahkan dengan koma)"
             />
             <p className="text-sm text-gray-500">
@@ -252,7 +300,11 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
               className="flex-1 bg-emerald-600 hover:bg-emerald-700"
             >
               <Save className="mr-2 h-4 w-4" />
-              {loading ? "Menyimpan..." : mode === "create" ? "Buat Produk" : "Update Produk"}
+              {loading
+                ? "Menyimpan..."
+                : mode === "create"
+                ? "Buat Produk"
+                : "Update Produk"}
             </Button>
             <Button
               type="button"
@@ -267,5 +319,5 @@ export default function ProductForm({ product, onSuccess, onCancel, mode }: Prod
         </form>
       </CardContent>
     </Card>
-  )
+  );
 }

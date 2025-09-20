@@ -10,11 +10,9 @@ import { PromoPopup } from "@/components/promo-popup"
 import HomeClient from "./_component/HomeClient"
 
 export default async function HomePage() {
-  // Ambil data dari database
   const dbProducts = await getAllProducts()
   const categories = await getUniqueCategories()
   
-  // Adaptasi data untuk tampilan - cast the result properly
   const products = dbProducts.map((p: any) => adaptProductWithStand(p)) as ProductWithStand[]
 
   return (
